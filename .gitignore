@@ -1,0 +1,23 @@
+# Build outputs
+build/
+src/NitroLight.App/bin/
+src/NitroLight.App/obj/
+src/NitroLight.UI/bin/
+src/NitroLight.UI/obj/
+
+# IDE
+.vs/
+*.suo
+*.user
+*.sln.docstates
+
+# NuGet
+packages/
+*.nupkg
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log

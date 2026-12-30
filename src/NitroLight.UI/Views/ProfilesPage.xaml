@@ -1,0 +1,245 @@
+<ContentPage
+    x:Class="NitroLight.UI.Views.ProfilesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:NitroLight.UI.Views"
+    xmlns:vm="clr-namespace:NitroLight.UI.ViewModels"
+    xmlns:models="clr-namespace:NitroLight.UI.Models"
+    xmlns:controls="clr-namespace:Microsoft.Maui.Controls;assembly=Microsoft.Maui.Controls"
+    BackgroundColor="Transparent">
+
+    <ScrollViewer Style="{StaticResource NitroScrollViewer}" Padding="24">
+        <StackPanel Spacing="24" MaxWidth="900">
+
+            <!-- Header with New Profile Button -->
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16" VerticalAlignment="Center">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="PROFILES" Style="{StaticResource NitroTextBlockHeading}" />
+                    <TextBlock Text="Manage lighting profiles for different scenarios"
+                               Style="{StaticResource NitroTextBlockBody}" />
+                </StackPanel>
+                <Button x:Name="NewProfileButton" Content="New Profile"
+                        Style="{StaticResource NitroButtonPrimary}"
+                        Click="NewProfileButton_Click" />
+            </Grid>
+
+            <!-- Profile List -->
+            <Border Style="{StaticResource NitroCard}">
+                <ListView x:Name="ProfilesListView"
+                          ItemsSource="{x:Bind ViewModel.Profiles, Mode=OneWay}"
+                          SelectedItem="{x:Bind ViewModel.ActiveProfile, Mode=TwoWay}"
+                          SelectionMode="Single"
+                          Style="{StaticResource NitroListView}"
+                          ItemContainerStyle="{StaticResource NitroListViewItem}">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Profile">
+                            <Border Style="{StaticResource NitroCard}" Padding="16" Margin="0,4">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16" VerticalAlignment="Center">
+                                    <!-- Profile Icon/Color -->
+                                    <Border Width="48" Height="48" CornerRadius="4"
+                                            BorderBrush="{StaticResource NitroBorderMediumBrush}"
+                                            BorderThickness="1">
+                                        <Border.Background>
+                                            <SolidColorBrush Color="{x:Bind StaticColor, Mode=OneWay, Converter={StaticResource ColorRGBToColorConverter}}" />
+                                        </Border.Background>
+                                    </Border>
+
+                                    <!-- Profile Info -->
+                                    <StackPanel VerticalAlignment="Center" Spacing="4">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                            <TextBlock Text="{x:Bind Name, Mode=OneWay}" Style="{StaticResource NitroTextBlockTitle}" FontSize="16" />
+                                            <TextBlock Text="{x:Bind Id, Mode=OneWay, Converter={StaticResource ProfileIdToActiveConverter}}, ConverterParameter={x:Bind ViewModel.ActiveProfile.Id, Mode=OneWay}"
+                                                       Style="{StaticResource NitroTextBlockCaption}"
+                                                       Foreground="{StaticResource NitroRedBrush}"
+                                                       Visibility="{x:Bind Id, Mode=OneWay, Converter={StaticResource ProfileIdToActiveConverter}}, ConverterParameter={x:Bind ViewModel.ActiveProfile.Id, Mode=OneWay}, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                        </Grid>
+                                        <TextBlock Text="{x:Bind Description, Mode=OneWay}" Style="{StaticResource NitroTextBlockCaption}" />
+                                        <StackPanel Orientation="Horizontal" Spacing="16" Margin="0,4,0,0">
+                                            <TextBlock Text="{x:Bind Mode, Mode=OneWay}" Style="{StaticResource NitroTextBlockCaption}" />
+                                            <TextBlock Text="{x:Bind Algorithm, Mode=OneWay}" Style="{StaticResource NitroTextBlockCaption}" Foreground="{StaticResource NitroTextMutedBrush}" />
+                                            <TextBlock Text="{x:Bind Intensity, Mode=OneWay, Converter={StaticResource FloatToStringConverter}, ConverterParameter='Intensity: {0:F1}'}" Style="{StaticResource NitroTextBlockCaption}" Foreground="{StaticResource NitroTextMutedBrush}" />
+                                            <TextBlock Text="{x:Bind Smoothing, Mode=OneWay, Converter={StaticResource FloatToStringConverter}, ConverterParameter='Smoothing: {0:P0}'}" Style="{StaticResource NitroTextBlockCaption}" Foreground="{StaticResource NitroTextMutedBrush}" />
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <!-- Actions -->
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Button Content="Apply" Style="{StaticResource NitroButtonSmall}"
+                                                Tag="{x:Bind Id, Mode=OneWay}"
+                                                Click="ApplyProfile_Click" />
+                                        <Button Content="Edit" Style="{StaticResource NitroButtonSmall}"
+                                                Tag="{x:Bind Id, Mode=OneWay}"
+                                                Click="EditProfile_Click" />
+                                        <Button Content="Duplicate" Style="{StaticResource NitroButtonSmall}"
+                                                Tag="{x:Bind Id, Mode=OneWay}"
+                                                Click="DuplicateProfile_Click" />
+                                        <Button Content="Delete" Style="{StaticResource NitroButtonSmall}"
+                                                Tag="{x:Bind Id, Mode=OneWay}"
+                                                Click="DeleteProfile_Click"
+                                                Visibility="{x:Bind Id, Mode=OneWay, Converter={StaticResource ProfileIdToDeletableConverter}}"
+                                                Foreground="{StaticResource NitroErrorBrush}"
+                                                BorderBrush="{StaticResource NitroErrorBrush}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Border>
+
+            <!-- Profile Editor (shown when editing/creating) -->
+            <Border x:Name="ProfileEditorBorder" Style="{StaticResource NitroCardAccent}" Visibility="Collapsed">
+                <StackPanel Spacing="20">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16" VerticalAlignment="Center">
+                        <TextBlock x:Name="EditorTitle" Text="Create New Profile" Style="{StaticResource NitroTextBlockHeading}" />
+                        <Button Content="Cancel" Style="{StaticResource NitroButtonSecondary}"
+                                Click="CancelEdit_Click" />
+                    </Grid>
+
+                    <Rectangle Style="{StaticResource NitroSeparator}" />
+
+                    <StackPanel Spacing="16">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Profile Name" Style="{StaticResource NitroTextBlockSubtitle}" />
+                            <TextBox x:Name="ProfileNameTextBox" Style="{StaticResource NitroTextBox}"
+                                     PlaceholderText="Enter profile name" />
+                        </StackPanel>
+
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Description" Style="{StaticResource NitroTextBlockSubtitle}" />
+                            <TextBox x:Name="ProfileDescriptionTextBox" Style="{StaticResource NitroTextBox}"
+                                     PlaceholderText="Enter description" AcceptsReturn="True" TextWrapping="Wrap" Height="80" />
+                        </StackPanel>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Lighting Mode" Style="{StaticResource NitroTextBlockSubtitle}" />
+                                <ComboBox x:Name="EditModeComboBox"
+                                          ItemsSource="{x:Bind ViewModel.AvailableModes, Mode=OneWay}"
+                                          Style="{StaticResource NitroComboBox}" HorizontalAlignment="Stretch" />
+                            </StackPanel>
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Color Algorithm" Style="{StaticResource NitroTextBlockSubtitle}" />
+                                <ComboBox x:Name="EditAlgorithmComboBox"
+                                          ItemsSource="{x:Bind ViewModel.AvailableAlgorithms, Mode=OneWay}"
+                                          Style="{StaticResource NitroComboBox}" HorizontalAlignment="Stretch" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Monitor" Style="{StaticResource NitroTextBlockSubtitle}" />
+                                <ComboBox x:Name="EditMonitorComboBox"
+                                          ItemsSource="{x:Bind ViewModel.Monitors, Mode=OneWay}"
+                                          Style="{StaticResource NitroComboBox}" HorizontalAlignment="Stretch">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate x:DataType="models:MonitorInfo">
+                                            <TextBlock Text="{x:Bind DisplayName, Mode=OneWay}" Style="{StaticResource NitroTextBlockBody}" />
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Static Color" Style="{StaticResource NitroTextBlockSubtitle}" />
+                                <Border x:Name="EditStaticColorPreview" Width="60" Height="32" CornerRadius="4"
+                                        BorderBrush="{StaticResource NitroBorderMediumBrush}" BorderThickness="1"
+                                        HorizontalAlignment="Left">
+                                    <Border.Background>
+                                        <SolidColorBrush x:Name="EditStaticColorBrush" Color="Red" />
+                                    </Border.Background>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Key Settings -->
+                        <TextBlock Text="KEY SETTINGS" Style="{StaticResource NitroSectionHeader}" />
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Intensity" Style="{StaticResource NitroTextBlockBody}" />
+                                <Slider x:Name="EditIntensitySlider" Minimum="0" Maximum="2" Value="1"
+                                        StepFrequency="0.1" Style="{StaticResource NitroSlider}" />
+                            </StackPanel>
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Brightness" Style="{StaticResource NitroTextBlockBody}" />
+                                <Slider x:Name="EditBrightnessSlider" Minimum="0" Maximum="1" Value="1"
+                                        StepFrequency="0.05" Style="{StaticResource NitroSlider}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Saturation" Style="{StaticResource NitroTextBlockBody}" />
+                                <Slider x:Name="EditSaturationSlider" Minimum="0" Maximum="2" Value="1"
+                                        StepFrequency="0.1" Style="{StaticResource NitroSlider}" />
+                            </StackPanel>
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Transition Speed" Style="{StaticResource NitroTextBlockBody}" />
+                                <Slider x:Name="EditTransitionSlider" Minimum="0" Maximum="1" Value="0.5"
+                                        StepFrequency="0.05" Style="{StaticResource NitroSlider}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Smoothing" Style="{StaticResource NitroTextBlockBody}" />
+                                <Slider x:Name="EditSmoothingSlider" Minimum="0" Maximum="1" Value="0.7"
+                                        StepFrequency="0.05" Style="{StaticResource NitroSlider}" />
+                            </StackPanel>
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Capture FPS" Style="{StaticResource NitroTextBlockBody}" />
+                                <ComboBox x:Name="EditCaptureFpsComboBox" Style="{StaticResource NitroComboBox}" HorizontalAlignment="Stretch">
+                                    <x:Int32>15</x:Int32>
+                                    <x:Int32>30</x:Int32>
+                                    <x:Int32>60</x:Int32>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Output FPS" Style="{StaticResource NitroTextBlockBody}" />
+                                <ComboBox x:Name="EditOutputFpsComboBox" Style="{StaticResource NitroComboBox}" HorizontalAlignment="Stretch">
+                                    <x:Int32>30</x:Int32>
+                                    <x:Int32>60</x:Int32>
+                                    <x:Int32>120</x:Int32>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Advanced Settings (collapsible) -->
+                        <Expander Header="Advanced Settings" Style="{StaticResource NitroExpander}" IsExpanded="False">
+                            <StackPanel Spacing="12">
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                                    <StackPanel Spacing="8">
+                                        <TextBlock Text="Dark Suppression" Style="{StaticResource NitroTextBlockBody}" />
+                                        <Slider x:Name="EditDarkSuppressionSlider" Minimum="0" Maximum="0.5" Value="0.1"
+                                                StepFrequency="0.01" Style="{StaticResource NitroSlider}" />
+                                    </StackPanel>
+                                    <StackPanel Spacing="8">
+                                        <TextBlock Text="Highlight Suppression" Style="{StaticResource NitroTextBlockBody}" />
+                                        <Slider x:Name="EditHighlightSuppressionSlider" Minimum="0.5" Maximum="1" Value="0.9"
+                                                StepFrequency="0.01" Style="{StaticResource NitroSlider}" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="Scene Change Threshold" Style="{StaticResource NitroTextBlockBody}" />
+                                    <Slider x:Name="EditSceneChangeSlider" Minimum="0" Maximum="1" Value="0.3"
+                                            StepFrequency="0.05" Style="{StaticResource NitroSlider}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Expander>
+
+                        <!-- Save/Cancel Buttons -->
+                        <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right">
+                            <Button Content="Cancel" Style="{StaticResource NitroButtonSecondary}" Click="CancelEdit_Click" />
+                            <Button x:Name="SaveProfileButton" Content="Save Profile" Style="{StaticResource NitroButtonPrimary}" Click="SaveProfileButton_Click" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

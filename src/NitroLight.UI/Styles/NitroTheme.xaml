@@ -1,0 +1,489 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Microsoft.UI.Xaml.Controls"
+    xmlns:local="using:NitroLight.UI">
+
+    <!-- ============================================================
+         NITROSENSE-INSPIRED COLOR PALETTE
+         ============================================================ -->
+    <Color x:Key="NitroBackgroundDarkest">#FF0D0D0D</Color>
+    <Color x:Key="NitroBackgroundDark">#FF1A1A1A</Color>
+    <Color x:Key="NitroBackgroundMedium">#FF242424</Color>
+    <Color x:Key="NitroBackgroundLight">#FF2D2D2D</Color>
+    <Color x:Key="NitroSurfaceDark">#FF1E1E1E</Color>
+    <Color x:Key="NitroSurfaceMedium">#FF2A2A2A</Color>
+    <Color x:Key="NitroSurfaceLight">#FF333333</Color>
+
+    <Color x:Key="NitroBorderDark">#FF333333</Color>
+    <Color x:Key="NitroBorderMedium">#FF404040</Color>
+    <Color x:Key="NitroBorderLight">#FF555555</Color>
+
+    <Color x:Key="NitroRed">#FFE60012</Color>
+    <Color x:Key="NitroRedDark">#FFB8000E</Color>
+    <Color x:Key="NitroRedLight">#FFFF3333</Color>
+    <Color x:Key="NitroRedMuted">#FF800008</Color>
+
+    <Color x:Key="NitroTextPrimary">#FFFFFFFF</Color>
+    <Color x:Key="NitroTextSecondary">#FFB0B0B0</Color>
+    <Color x:Key="NitroTextMuted">#FF808080</Color>
+    <Color x:Key="NitroTextDisabled">#FF505050</Color>
+
+    <Color x:Key="NitroSuccess">#FF00CC44</Color>
+    <Color x:Key="NitroWarning">#FFFFAA00</Color>
+    <Color x:Key="NitroError">#FFFF3333</Color>
+    <Color x:Key="NitroInfo">#FF0099FF</Color>
+
+    <SolidColorBrush x:Key="NitroBackgroundDarkestBrush" Color="{StaticResource NitroBackgroundDarkest}" />
+    <SolidColorBrush x:Key="NitroBackgroundDarkBrush" Color="{StaticResource NitroBackgroundDark}" />
+    <SolidColorBrush x:Key="NitroBackgroundMediumBrush" Color="{StaticResource NitroBackgroundMedium}" />
+    <SolidColorBrush x:Key="NitroBackgroundLightBrush" Color="{StaticResource NitroBackgroundLight}" />
+    <SolidColorBrush x:Key="NitroSurfaceDarkBrush" Color="{StaticResource NitroSurfaceDark}" />
+    <SolidColorBrush x:Key="NitroSurfaceMediumBrush" Color="{StaticResource NitroSurfaceMedium}" />
+    <SolidColorBrush x:Key="NitroSurfaceLightBrush" Color="{StaticResource NitroSurfaceLight}" />
+
+    <SolidColorBrush x:Key="NitroBorderDarkBrush" Color="{StaticResource NitroBorderDark}" />
+    <SolidColorBrush x:Key="NitroBorderMediumBrush" Color="{StaticResource NitroBorderMedium}" />
+    <SolidColorBrush x:Key="NitroBorderLightBrush" Color="{StaticResource NitroBorderLight}" />
+
+    <SolidColorBrush x:Key="NitroRedBrush" Color="{StaticResource NitroRed}" />
+    <SolidColorBrush x:Key="NitroRedDarkBrush" Color="{StaticResource NitroRedDark}" />
+    <SolidColorBrush x:Key="NitroRedLightBrush" Color="{StaticResource NitroRedLight}" />
+    <SolidColorBrush x:Key="NitroRedMutedBrush" Color="{StaticResource NitroRedMuted}" />
+
+    <SolidColorBrush x:Key="NitroTextPrimaryBrush" Color="{StaticResource NitroTextPrimary}" />
+    <SolidColorBrush x:Key="NitroTextSecondaryBrush" Color="{StaticResource NitroTextSecondary}" />
+    <SolidColorBrush x:Key="NitroTextMutedBrush" Color="{StaticResource NitroTextMuted}" />
+    <SolidColorBrush x:Key="NitroTextDisabledBrush" Color="{StaticResource NitroTextDisabled}" />
+
+    <SolidColorBrush x:Key="NitroSuccessBrush" Color="{StaticResource NitroSuccess}" />
+    <SolidColorBrush x:Key="NitroWarningBrush" Color="{StaticResource NitroWarning}" />
+    <SolidColorBrush x:Key="NitroErrorBrush" Color="{StaticResource NitroError}" />
+    <SolidColorBrush x:Key="NitroInfoBrush" Color="{StaticResource NitroInfo}" />
+
+    <!-- ============================================================
+         TYPOGRAPHY
+         ============================================================ -->
+    <FontFamily x:Key="NitroFontFamily">Segoe UI Variable, Segoe UI, Sans-Serif</FontFamily>
+
+    <x:Double x:Key="NitroFontSizeCaption">11</x:Double>
+    <x:Double x:Key="NitroFontSizeBody">13</x:Double>
+    <x:Double x:Key="NitroFontSizeBodyLarge">14</x:Double>
+    <x:Double x:Key="NitroFontSizeSubtitle">15</x:Double>
+    <x:Double x:Key="NitroFontSizeTitle">18</x:Double>
+    <x:Double x:Key="NitroFontSizeHeading">22</x:Double>
+    <x:Double x:Key="NitroFontSizeDisplay">28</x:Double>
+
+    <FontWeight x:Key="NitroFontWeightLight">300</FontWeight>
+    <FontWeight x:Key="NitroFontWeightNormal">400</FontWeight>
+    <FontWeight x:Key="NitroFontWeightMedium">500</FontWeight>
+    <FontWeight x:Key="NitroFontWeightSemiBold">600</FontWeight>
+    <FontWeight x:Key="NitroFontWeightBold">700</FontWeight>
+
+    <!-- TextBlock styles -->
+    <Style x:Key="NitroTextBlockCaption" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource NitroFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource NitroFontSizeCaption}" />
+        <Setter Property="FontWeight" Value="{StaticResource NitroFontWeightNormal}" />
+        <Setter Property="Foreground" Value="{StaticResource NitroTextMutedBrush}" />
+        <Setter Property="LineHeight" Value="16" />
+    </Style>
+
+    <Style x:Key="NitroTextBlockBody" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource NitroFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource NitroFontSizeBody}" />
+        <Setter Property="FontWeight" Value="{StaticResource NitroFontWeightNormal}" />
+        <Setter Property="Foreground" Value="{StaticResource NitroTextSecondaryBrush}" />
+        <Setter Property="LineHeight" Value="20" />
+    </Style>
+
+    <Style x:Key="NitroTextBlockBodyStrong" TargetType="TextBlock" BasedOn="{StaticResource NitroTextBlockBody}">
+        <Setter Property="FontWeight" Value="{StaticResource NitroFontWeightMedium}" />
+        <Setter Property="Foreground" Value="{StaticResource NitroTextPrimaryBrush}" />
+    </Style>
+
+    <Style x:Key="NitroTextBlockSubtitle" TargetType="TextBlock" BasedOn="{StaticResource NitroTextBlockBody}">
+        <Setter Property="FontSize" Value="{StaticResource NitroFontSizeSubtitle}" />
+    </Style>
+
+    <Style x:Key="NitroTextBlockTitle" TargetType="TextBlock" BasedOn="{StaticResource NitroTextBlockBody}">
+        <Setter Property="FontSize" Value="{StaticResource NitroFontSizeTitle}" />
+        <Setter Property="FontWeight" Value="{StaticResource NitroFontWeightSemiBold}" />
+    </Style>
+
+    <Style x:Key="NitroTextBlockHeading" TargetType="TextBlock" BasedOn="{StaticResource NitroTextBlockTitle}">
+        <Setter Property="FontWeight" Value="{StaticResource NitroFontWeightBold}" />
+    </Style>
+
+    <Style x:Key="NitroTextBlockDisplay" TargetType="TextBlock" BasedOn="{StaticResource NitroTextBlockBody}">
+        <Setter Property="FontSize" Value="{StaticResource NitroFontSizeDisplay}" />
+        <Setter Property="FontWeight" Value="{StaticResource NitroFontWeightBold}" />
+    </Style>
+
+    <Style x:Key="NitroTextBlockAccent" TargetType="TextBlock" BasedOn="{StaticResource NitroTextBlockBody}">
+        <Setter Property="Foreground" Value="{StaticResource NitroRedBrush}" />
+        <Setter Property="FontWeight" Value="{StaticResource NitroFontWeightMedium}" />
+    </Style>
+
+    <Style x:Key="NitroTextBlockTitleAccent" TargetType="TextBlock" BasedOn="{StaticResource NitroTextBlockTitle}">
+        <Setter Property="Foreground" Value="{StaticResource NitroRedBrush}" />
+    </Style>
+
+    <!-- ============================================================
+         SPACING AND SIZING
+         ============================================================ -->
+    <x:Double x:Key="NitroSpacingXS">4</x:Double>
+    <x:Double x:Key="NitroSpacingS">8</x:Double>
+    <x:Double x:Key="NitroSpacingM">12</x:Double>
+    <x:Double x:Key="NitroSpacingL">16</x:Double>
+    <x:Double x:Key="NitroSpacingXL">24</x:Double>
+    <x:Double x:Key="NitroSpacingXXL">32</x:Double>
+
+    <x:Double x:Key="NitroControlHeight">32</x:Double>
+    <x:Double x:Key="NitroControlHeightSmall">24</x:Double>
+    <x:Double x:Key="NitroControlHeightLarge">40</x:Double>
+
+    <CornerRadius x:Key="NitroCornerRadiusNone">0</CornerRadius>
+    <CornerRadius x:Key="NitroCornerRadiusSmall">2</CornerRadius>
+    <CornerRadius x:Key="NitroCornerRadiusMedium">4</CornerRadius>
+
+    <Thickness x:Key="NitroBorderThicknessThin">1</Thickness>
+    <Thickness x:Key="NitroBorderThicknessNormal">1</Thickness>
+    <Thickness x:Key="NitroBorderThicknessThick">2</Thickness>
+
+    <!-- ============================================================
+         BUTTON STYLES
+         ============================================================ -->
+    <Style x:Key="NitroButtonPrimary" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource NitroRedBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource NitroTextPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource NitroRedBrush}" />
+        <Setter Property="BorderThickness" Value="{StaticResource NitroBorderThicknessNormal}" />
+        <Setter Property="CornerRadius" Value="{StaticResource NitroCornerRadiusSmall}" />
+        <Setter Property="Height" Value="{StaticResource NitroControlHeight}" />
+        <Setter Property="MinWidth" Value="80" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="FontFamily" Value="{StaticResource NitroFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource NitroFontSizeBody}" />
+        <Setter Property="FontWeight" Value="{StaticResource NitroFontWeightMedium}" />
+    </Style>
+
+    <Style x:Key="NitroButtonSecondary" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource NitroSurfaceDarkBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource NitroTextPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource NitroBorderMediumBrush}" />
+        <Setter Property="BorderThickness" Value="{StaticResource NitroBorderThicknessNormal}" />
+        <Setter Property="CornerRadius" Value="{StaticResource NitroCornerRadiusSmall}" />
+        <Setter Property="Height" Value="{StaticResource NitroControlHeight}" />
+        <Setter Property="MinWidth" Value="80" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="FontFamily" Value="{StaticResource NitroFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource NitroFontSizeBody}" />
+        <Setter Property="FontWeight" Value="{StaticResource NitroFontWeightMedium}" />
+    </Style>
+
+    <Style x:Key="NitroButtonTertiary" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource NitroTextSecondaryBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="{StaticResource NitroCornerRadiusSmall}" />
+        <Setter Property="Height" Value="{StaticResource NitroControlHeight}" />
+        <Setter Property="MinWidth" Value="60" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="FontFamily" Value="{StaticResource NitroFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource NitroFontSizeBody}" />
+        <Setter Property="FontWeight" Value="{StaticResource NitroFontWeightNormal}" />
+    </Style>
+
+    <Style x:Key="NitroButtonDanger" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource NitroErrorBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource NitroTextPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource NitroErrorBrush}" />
+        <Setter Property="BorderThickness" Value="{StaticResource NitroBorderThicknessNormal}" />
+        <Setter Property="CornerRadius" Value="{StaticResource NitroCornerRadiusSmall}" />
+        <Setter Property="Height" Value="{StaticResource NitroControlHeight}" />
+        <Setter Property="MinWidth" Value="80" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="FontFamily" Value="{StaticResource NitroFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource NitroFontSizeBody}" />
+        <Setter Property="FontWeight" Value="{StaticResource NitroFontWeightMedium}" />
+    </Style>
+
+    <Style x:Key="NitroButtonSmall" TargetType="Button" BasedOn="{StaticResource NitroButtonSecondary}">
+        <Setter Property="Height" Value="{StaticResource NitroControlHeightSmall}" />
+        <Setter Property="MinWidth" Value="60" />
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="FontSize" Value="{StaticResource NitroFontSizeCaption}" />
+    </Style>
+
+    <!-- ============================================================
+         TOGGLE SWITCH STYLE
+         ============================================================ -->
+    <Style x:Key="NitroToggleSwitch" TargetType="ToggleSwitch">
+        <Setter Property="OnContent" Value="" />
+        <Setter Property="OffContent" Value="" />
+        <Setter Property="MinWidth" Value="52" />
+        <Setter Property="Height" Value="32" />
+    </Style>
+
+    <!-- ============================================================
+         SLIDER STYLE
+         ============================================================ -->
+    <Style x:Key="NitroSlider" TargetType="Slider">
+        <Setter Property="Background" Value="{StaticResource NitroBorderDarkBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource NitroRedBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Height" Value="32" />
+    </Style>
+
+    <!-- ============================================================
+         COMBOBOX STYLE
+         ============================================================ -->
+    <Style x:Key="NitroComboBox" TargetType="ComboBox">
+        <Setter Property="Background" Value="{StaticResource NitroSurfaceDarkBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource NitroTextPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource NitroBorderMediumBrush}" />
+        <Setter Property="BorderThickness" Value="{StaticResource NitroBorderThicknessNormal}" />
+        <Setter Property="CornerRadius" Value="{StaticResource NitroCornerRadiusSmall}" />
+        <Setter Property="Height" Value="{StaticResource NitroControlHeight}" />
+        <Setter Property="MinWidth" Value="150" />
+        <Setter Property="FontFamily" Value="{StaticResource NitroFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource NitroFontSizeBody}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+
+    <!-- ============================================================
+         TEXTBOX STYLE
+         ============================================================ -->
+    <Style x:Key="NitroTextBox" TargetType="TextBox">
+        <Setter Property="Background" Value="{StaticResource NitroSurfaceDarkBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource NitroTextPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource NitroBorderMediumBrush}" />
+        <Setter Property="BorderThickness" Value="{StaticResource NitroBorderThicknessNormal}" />
+        <Setter Property="CornerRadius" Value="{StaticResource NitroCornerRadiusSmall}" />
+        <Setter Property="Height" Value="{StaticResource NitroControlHeight}" />
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="FontFamily" Value="{StaticResource NitroFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource NitroFontSizeBody}" />
+    </Style>
+
+    <!-- ============================================================
+         LISTVIEW STYLES
+         ============================================================ -->
+    <Style x:Key="NitroListView" TargetType="ListView">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="{StaticResource NitroBorderMediumBrush}" />
+        <Setter Property="BorderThickness" Value="{StaticResource NitroBorderThicknessNormal}" />
+        <Setter Property="CornerRadius" Value="{StaticResource NitroCornerRadiusSmall}" />
+    </Style>
+
+    <Style x:Key="NitroListViewItem" TargetType="ListViewItem">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource NitroTextPrimaryBrush}" />
+        <Setter Property="Padding" Value="{StaticResource NitroSpacingM},{StaticResource NitroSpacingS}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+
+    <!-- ============================================================
+         CARD / PANEL STYLES
+         ============================================================ -->
+    <Style x:Key="NitroCard" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource NitroSurfaceDarkBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource NitroBorderMediumBrush}" />
+        <Setter Property="BorderThickness" Value="{StaticResource NitroBorderThicknessNormal}" />
+        <Setter Property="CornerRadius" Value="{StaticResource NitroCornerRadiusMedium}" />
+        <Setter Property="Padding" Value="{StaticResource NitroSpacingL}" />
+    </Style>
+
+    <Style x:Key="NitroCardAccent" TargetType="Border" BasedOn="{StaticResource NitroCard}">
+        <Setter Property="BorderBrush" Value="{StaticResource NitroRedBrush}" />
+        <Setter Property="BorderThickness" Value="1,0,0,0" />
+    </Style>
+
+    <Style x:Key="NitroPanel" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource NitroBackgroundDarkBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource NitroBorderDarkBrush}" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+    </Style>
+
+    <!-- ============================================================
+         SEPARATOR (Rectangle uses Fill in WinUI 3)
+         ============================================================ -->
+    <Style x:Key="NitroSeparator" TargetType="Rectangle">
+        <Setter Property="Height" Value="1" />
+        <Setter Property="Fill" Value="{StaticResource NitroBorderMediumBrush}" />
+        <Setter Property="Margin" Value="0,{StaticResource NitroSpacingM}" />
+    </Style>
+
+    <Style x:Key="NitroSeparatorVertical" TargetType="Rectangle">
+        <Setter Property="Width" Value="1" />
+        <Setter Property="Fill" Value="{StaticResource NitroBorderMediumBrush}" />
+        <Setter Property="Margin" Value="{StaticResource NitroSpacingM},0" />
+    </Style>
+
+    <!-- ============================================================
+         PROGRESS BAR
+         ============================================================ -->
+    <Style x:Key="NitroProgressBar" TargetType="ProgressBar">
+        <Setter Property="Height" Value="4" />
+        <Setter Property="Background" Value="{StaticResource NitroBorderDarkBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource NitroRedBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+
+    <!-- ============================================================
+         SCROLLVIEWER
+         ============================================================ -->
+    <Style x:Key="NitroScrollViewer" TargetType="ScrollViewer">
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
+    </Style>
+
+    <!-- ============================================================
+         FLYOUT / MENU
+         ============================================================ -->
+    <Style x:Key="NitroMenuFlyout" TargetType="MenuFlyout">
+        <Setter Property="Background" Value="{StaticResource NitroSurfaceDarkBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource NitroBorderMediumBrush}" />
+    </Style>
+
+    <Style x:Key="NitroMenuFlyoutItem" TargetType="MenuFlyoutItem">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource NitroTextPrimaryBrush}" />
+        <Setter Property="FontFamily" Value="{StaticResource NitroFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource NitroFontSizeBody}" />
+        <Setter Property="Padding" Value="{StaticResource NitroSpacingM},{StaticResource NitroSpacingS}" />
+    </Style>
+
+    <!-- ============================================================
+         TOOLTIP
+         ============================================================ -->
+    <Style x:Key="NitroToolTip" TargetType="ToolTip">
+        <Setter Property="Background" Value="{StaticResource NitroSurfaceDarkBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource NitroTextSecondaryBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource NitroBorderMediumBrush}" />
+        <Setter Property="BorderThickness" Value="{StaticResource NitroBorderThicknessNormal}" />
+        <Setter Property="CornerRadius" Value="{StaticResource NitroCornerRadiusSmall}" />
+        <Setter Property="Padding" Value="{StaticResource NitroSpacingS},{StaticResource NitroSpacingXS}" />
+        <Setter Property="FontFamily" Value="{StaticResource NitroFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource NitroFontSizeCaption}" />
+    </Style>
+
+    <!-- ============================================================
+         COLOR PREVIEW
+         ============================================================ -->
+    <Style x:Key="NitroColorPreview" TargetType="Border">
+        <Setter Property="Width" Value="40" />
+        <Setter Property="Height" Value="24" />
+        <Setter Property="CornerRadius" Value="{StaticResource NitroCornerRadiusSmall}" />
+        <Setter Property="BorderBrush" Value="{StaticResource NitroBorderMediumBrush}" />
+        <Setter Property="BorderThickness" Value="{StaticResource NitroBorderThicknessNormal}" />
+    </Style>
+
+    <Style x:Key="NitroColorPreviewLarge" TargetType="Border" BasedOn="{StaticResource NitroColorPreview}">
+        <Setter Property="Width" Value="120" />
+        <Setter Property="Height" Value="60" />
+    </Style>
+
+    <!-- ============================================================
+         KEYBOARD ZONE PREVIEW
+         ============================================================ -->
+    <Style x:Key="NitroKeyboardZonePreview" TargetType="Border">
+        <Setter Property="CornerRadius" Value="{StaticResource NitroCornerRadiusSmall}" />
+        <Setter Property="BorderBrush" Value="{StaticResource NitroBorderMediumBrush}" />
+        <Setter Property="BorderThickness" Value="{StaticResource NitroBorderThicknessNormal}" />
+    </Style>
+
+    <!-- ============================================================
+         EXPANDER STYLE
+         ============================================================ -->
+    <Style x:Key="NitroExpander" TargetType="Expander">
+        <Setter Property="Background" Value="{StaticResource NitroSurfaceDarkBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource NitroBorderMediumBrush}" />
+        <Setter Property="BorderThickness" Value="{StaticResource NitroBorderThicknessNormal}" />
+        <Setter Property="CornerRadius" Value="{StaticResource NitroCornerRadiusMedium}" />
+        <Setter Property="FontFamily" Value="{StaticResource NitroFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource NitroFontSizeBody}" />
+        <Setter Property="Foreground" Value="{StaticResource NitroTextPrimaryBrush}" />
+    </Style>
+
+    <!-- ============================================================
+         CHECKBOX STYLE
+         ============================================================ -->
+    <Style x:Key="NitroCheckBox" TargetType="CheckBox">
+        <Setter Property="Foreground" Value="{StaticResource NitroTextPrimaryBrush}" />
+        <Setter Property="FontFamily" Value="{StaticResource NitroFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource NitroFontSizeBody}" />
+    </Style>
+
+    <!-- ============================================================
+         DEFAULT STYLES (Applied globally)
+         ============================================================ -->
+    <Style TargetType="TextBlock" BasedOn="{StaticResource NitroTextBlockBody}" />
+    <Style TargetType="Button" BasedOn="{StaticResource NitroButtonSecondary}" />
+    <Style TargetType="ToggleSwitch" BasedOn="{StaticResource NitroToggleSwitch}" />
+    <Style TargetType="Slider" BasedOn="{StaticResource NitroSlider}" />
+    <Style TargetType="ComboBox" BasedOn="{StaticResource NitroComboBox}" />
+    <Style TargetType="TextBox" BasedOn="{StaticResource NitroTextBox}" />
+    <Style TargetType="ListView" BasedOn="{StaticResource NitroListView}" />
+    <Style TargetType="ListViewItem" BasedOn="{StaticResource NitroListViewItem}" />
+    <Style TargetType="ProgressBar" BasedOn="{StaticResource NitroProgressBar}" />
+    <Style TargetType="ScrollViewer" BasedOn="{StaticResource NitroScrollViewer}" />
+    <Style TargetType="ToolTip" BasedOn="{StaticResource NitroToolTip}" />
+    <Style TargetType="Rectangle" BasedOn="{StaticResource NitroSeparator}" />
+    <Style TargetType="CheckBox" BasedOn="{StaticResource NitroCheckBox}" />
+
+    <!-- Page container style -->
+    <Style x:Key="NitroPageContainer" TargetType="Grid">
+        <Setter Property="Background" Value="{StaticResource NitroBackgroundDarkestBrush}" />
+    </Style>
+
+    <!-- Sidebar style -->
+    <Style x:Key="NitroSidebar" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource NitroBackgroundDarkBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource NitroBorderMediumBrush}" />
+        <Setter Property="BorderThickness" Value="0,0,1,0" />
+        <Setter Property="Width" Value="240" />
+    </Style>
+
+    <!-- Header style -->
+    <Style x:Key="NitroHeader" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource NitroBackgroundDarkBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource NitroBorderMediumBrush}" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+        <Setter Property="Height" Value="48" />
+        <Setter Property="Padding" Value="{StaticResource NitroSpacingL},0" />
+    </Style>
+
+    <!-- Section header style -->
+    <Style x:Key="NitroSectionHeader" TargetType="TextBlock" BasedOn="{StaticResource NitroTextBlockTitle}">
+        <Setter Property="Margin" Value="0,{StaticResource NitroSpacingL},0,{StaticResource NitroSpacingM}" />
+    </Style>
+
+    <!-- Subsection header -->
+    <Style x:Key="NitroSubsectionHeader" TargetType="TextBlock" BasedOn="{StaticResource NitroTextBlockSubtitle}">
+        <Setter Property="Margin" Value="0,{StaticResource NitroSpacingM},0,{StaticResource NitroSpacingS}" />
+    </Style>
+
+    <!-- Setting row style -->
+    <Style x:Key="NitroSettingRow" TargetType="Grid">
+        <Setter Property="Margin" Value="0,{StaticResource NitroSpacingXS}" />
+    </Style>
+
+    <!-- Status indicator -->
+    <Style x:Key="NitroStatusIndicator" TargetType="Ellipse">
+        <Setter Property="Width" Value="8" />
+        <Setter Property="Height" Value="8" />
+        <Setter Property="Margin" Value="0,0,{StaticResource NitroSpacingS},0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <SolidColorBrush x:Key="NitroStatusConnectedBrush" Color="{StaticResource NitroSuccess}" />
+    <SolidColorBrush x:Key="NitroStatusDisconnectedBrush" Color="{StaticResource NitroError}" />
+    <SolidColorBrush x:Key="NitroStatusWarningBrush" Color="{StaticResource NitroWarning}" />
+    <SolidColorBrush x:Key="NitroStatusUnknownBrush" Color="{StaticResource NitroTextMuted}" />
+
+</ResourceDictionary>

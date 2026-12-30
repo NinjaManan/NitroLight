@@ -1,0 +1,168 @@
+<Window
+    x:Class="NitroLight.UI.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NitroLight.UI"
+    xmlns:vm="using:NitroLight.UI.ViewModels"
+    xmlns:controls="using:Microsoft.UI.Xaml.Controls"
+    xmlns:views="using:NitroLight.UI.Views"
+    xmlns:models="using:NitroLight.UI.Models"
+    Background="{ThemeResource NitroBackgroundDarkestBrush}"
+    ExtendsContentIntoTitleBar="True"
+    Title="NitroLight">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar Navigation -->
+        <Border Grid.Column="0" Style="{StaticResource NitroSidebar}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- App Header -->
+                <Border Grid.Row="0" Style="{StaticResource NitroHeader}" BorderThickness="0,0,0,1">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Logo/Icon -->
+                        <Border Grid.Column="0" Width="28" Height="28" CornerRadius="4"
+                                Background="{StaticResource NitroRedBrush}">
+                            <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE3AF;"
+                                      FontSize="16" Foreground="White"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="NitroLight" Style="{StaticResource NitroTextBlockTitle}" FontSize="16" />
+                            <TextBlock Text="Ambient RGB Sync" Style="{StaticResource NitroTextBlockCaption}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Navigation Items -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="8,12">
+                    <StackPanel Spacing="4">
+                        <RadioButton x:Name="NavDashboard" GroupName="Navigation"
+                                     Content="Dashboard" Tag="Dashboard"
+                                     Style="{StaticResource NitroNavRadioButton}"
+                                     Checked="NavigationItem_Checked" IsChecked="True" />
+                        <RadioButton x:Name="NavAmbient" GroupName="Navigation"
+                                     Content="Ambient Lighting" Tag="AmbientLighting"
+                                     Style="{StaticResource NitroNavRadioButton}"
+                                     Checked="NavigationItem_Checked" />
+                        <RadioButton x:Name="NavColor" GroupName="Navigation"
+                                     Content="Color Configuration" Tag="ColorConfiguration"
+                                     Style="{StaticResource NitroNavRadioButton}"
+                                     Checked="NavigationItem_Checked" />
+                        <RadioButton x:Name="NavProfiles" GroupName="Navigation"
+                                     Content="Profiles" Tag="Profiles"
+                                     Style="{StaticResource NitroNavRadioButton}"
+                                     Checked="NavigationItem_Checked" />
+                        <RadioButton x:Name="NavDevice" GroupName="Navigation"
+                                     Content="Device Info" Tag="DeviceInfo"
+                                     Style="{StaticResource NitroNavRadioButton}"
+                                     Checked="NavigationItem_Checked" />
+                        <RadioButton x:Name="NavSettings" GroupName="Navigation"
+                                     Content="Settings" Tag="Settings"
+                                     Style="{StaticResource NitroNavRadioButton}"
+                                     Checked="NavigationItem_Checked" />
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Bottom Status -->
+                <Border Grid.Row="2" BorderBrush="{StaticResource NitroBorderMediumBrush}"
+                        BorderThickness="0,1,0,0" Padding="12,12">
+                    <StackPanel Spacing="8">
+                        <!-- Connection Status -->
+                        <Grid ColumnDefinitions="Auto,*">
+                            <Ellipse x:Name="StatusIndicator" Width="8" Height="8"
+                                     Fill="{StaticResource NitroStatusDisconnectedBrush}"
+                                     VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <TextBlock x:Name="StatusText" Text="Disconnected"
+                                       Style="{StaticResource NitroTextBlockBody}" VerticalAlignment="Center" />
+                        </Grid>
+
+                        <!-- Keyboard Status -->
+                        <Grid ColumnDefinitions="Auto,*" Visibility="{x:Bind ViewModel.KeyboardCapabilities, Converter={StaticResource NullToVisibilityConverter}}">
+                            <TextBlock Text="⌨" FontSize="14" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <StackPanel>
+                                <TextBlock Text="{x:Bind ViewModel.KeyboardCapabilities.ModelName, Mode=OneWay}"
+                                           Style="{StaticResource NitroTextBlockCaption}" />
+                                <TextBlock Text="{x:Bind ViewModel.KeyboardCapabilities.ZoneCount, Mode=OneWay,
+                                           Converter={StaticResource ZoneCountToStringConverter}}"
+                                           Style="{StaticResource NitroTextBlockCaption}" Foreground="{StaticResource NitroTextMutedBrush}" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Main Content Area -->
+        <Border Grid.Column="1" Background="{StaticResource NitroBackgroundDarkestBrush}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- Top Bar -->
+                <Border Grid.Row="0" Style="{StaticResource NitroHeader}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Page Title -->
+                        <TextBlock x:Name="PageTitle" Grid.Column="0"
+                                   Text="Dashboard" Style="{StaticResource NitroTextBlockHeading}"
+                                   VerticalAlignment="Center" />
+
+                        <!-- Global Controls -->
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                            <!-- Ambient Toggle -->
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <TextBlock Text="Ambient Sync" Style="{StaticResource NitroTextBlockBody}"
+                                           VerticalAlignment="Center" />
+                                <ToggleSwitch x:Name="AmbientToggle"
+                                              IsOn="{x:Bind ViewModel.IsAmbientEnabled, Mode=TwoWay}"
+                                              Style="{StaticResource NitroToggleSwitch}"
+                                              Toggled="AmbientToggle_Toggled" />
+                            </StackPanel>
+
+                            <!-- Separator -->
+                            <Rectangle Style="{StaticResource NitroSeparatorVertical}" Height="24" />
+
+                            <!-- Capture Status -->
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <Ellipse Width="8" Height="8"
+                                         Fill="{x:Bind ViewModel.IsCapturing, Converter={StaticResource BoolToBrushConverter},
+                                           ConverterParameter=Success,Error}"
+                                         VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Bind ViewModel.IsCapturing, Converter={StaticResource BoolToStringConverter},
+                                           ConverterParameter='Capturing;Stopped'}"
+                                           Style="{StaticResource NitroTextBlockCaption}" VerticalAlignment="Center" />
+                            </StackPanel>
+
+                            <!-- Window Controls handled by system -->
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Page Content -->
+                <Frame x:Name="ContentFrame" Grid.Row="1" Background="Transparent" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

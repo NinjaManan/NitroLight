@@ -1,0 +1,317 @@
+<Page
+    x:Class="NitroLight.UI.Views.AmbientLightingPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:NitroLight.UI.Views"
+    xmlns:vm="using:NitroLight.UI.ViewModels"
+    xmlns:models="using:NitroLight.UI.Models"
+    xmlns:controls="using:Microsoft.UI.Xaml.Controls"
+    Background="Transparent">
+
+    <ScrollViewer Style="{StaticResource NitroScrollViewer}" Padding="24">
+        <StackPanel Spacing="24" MaxWidth="700">
+
+            <!-- Master Toggle -->
+            <Border Style="{StaticResource NitroCardAccent}">
+                <StackPanel Spacing="16">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16" VerticalAlignment="Center">
+                        <Border Width="48" Height="48" CornerRadius="4" Background="{StaticResource NitroRedBrush}">
+                            <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE3AF;" FontSize="24" Foreground="White"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center" Spacing="4">
+                            <TextBlock Text="AMBIENT SYNC" Style="{StaticResource NitroTextBlockHeading}" FontSize="20" />
+                            <TextBlock Text="Synchronize keyboard lighting with screen content in real-time"
+                                       Style="{StaticResource NitroTextBlockBody}" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="MasterToggle"
+                                      IsOn="{x:Bind ViewModel.IsAmbientEnabled, Mode=TwoWay}"
+                                      Style="{StaticResource NitroToggleSwitch}"
+                                      Toggled="MasterToggle_Toggled" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Lighting Mode Selection -->
+            <Border Style="{StaticResource NitroCard}">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="LIGHTING MODE" Style="{StaticResource NitroSectionHeader}" />
+
+                    <ComboBox x:Name="ModeComboBox"
+                              ItemsSource="{x:Bind ViewModel.AvailableModes, Mode=OneWay}"
+                              SelectedItem="{x:Bind ViewModel.ActiveProfile.Mode, Mode=TwoWay}"
+                              Style="{StaticResource NitroComboBox}"
+                              HorizontalAlignment="Stretch"
+                              SelectionChanged="ModeComboBox_SelectionChanged">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <TextBlock Text="{x:Bind}" Style="{StaticResource NitroTextBlockBody}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <TextBlock x:Name="ModeDescription" Style="{StaticResource NitroTextBlockBody}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Screen Capture Source -->
+            <Border Style="{StaticResource NitroCard}">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="CAPTURE SOURCE" Style="{StaticResource NitroSectionHeader}" />
+
+                    <ComboBox x:Name="MonitorComboBox"
+                              ItemsSource="{x:Bind ViewModel.Monitors, Mode=OneWay}"
+                              SelectedItem="{x:Bind ViewModel.SelectedMonitor, Mode=TwoWay}"
+                              Style="{StaticResource NitroComboBox}"
+                              HorizontalAlignment="Stretch">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:MonitorInfo">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <Border Width="32" Height="20" CornerRadius="2"
+                                            Background="{StaticResource NitroSurfaceMediumBrush}"
+                                            BorderBrush="{StaticResource NitroBorderMediumBrush}"
+                                            BorderThickness="1">
+                                        <TextBlock Text="{x:Bind Id, Mode=OneWay}"
+                                                   Style="{StaticResource NitroTextBlockCaption}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                    <StackPanel Spacing="2">
+                                        <TextBlock Text="{x:Bind DisplayName, Mode=OneWay}" Style="{StaticResource NitroTextBlockBody}" />
+                                        <TextBlock Text="{x:Bind Resolution, Mode=OneWay} @ {x:Bind RefreshRate, Mode=OneWay}Hz"
+                                                   Style="{StaticResource NitroTextBlockCaption}" />
+                                    </StackPanel>
+                                    <TextBlock Text="{x:Bind IsPrimary, Mode=OneWay, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Primary;Secondary'}"
+                                               Style="{StaticResource NitroTextBlockCaption}"
+                                               Foreground="{StaticResource NitroRedBrush}"
+                                               VerticalAlignment="Center"
+                                               Visibility="{x:Bind IsPrimary, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <Button Content="Refresh Monitors" Style="{StaticResource NitroButtonSecondary}"
+                            HorizontalAlignment="Left" Click="RefreshMonitors_Click" />
+                </StackPanel>
+            </Border>
+
+            <!-- Color Controls -->
+            <Border Style="{StaticResource NitroCard}">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="COLOR CONTROLS" Style="{StaticResource NitroSectionHeader}" />
+
+                    <!-- Intensity -->
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                            <TextBlock Text="Intensity" Style="{StaticResource NitroTextBlockBody}" Width="100" />
+                            <Slider x:Name="IntensitySlider"
+                                    Minimum="0" Maximum="2" Value="{x:Bind ViewModel.ActiveProfile.Intensity, Mode=TwoWay}"
+                                    StepFrequency="0.1" Style="{StaticResource NitroSlider}" />
+                            <TextBlock Text="{x:Bind ViewModel.ActiveProfile.Intensity, Mode=OneWay, Converter={StaticResource FloatToPercentConverter}}"
+                                       Style="{StaticResource NitroTextBlockBodyStrong}" Width="50" TextAlignment="Right" />
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Brightness -->
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                            <TextBlock Text="Brightness" Style="{StaticResource NitroTextBlockBody}" Width="100" />
+                            <Slider x:Name="BrightnessSlider"
+                                    Minimum="0" Maximum="1" Value="{x:Bind ViewModel.ActiveProfile.Brightness, Mode=TwoWay}"
+                                    StepFrequency="0.05" Style="{StaticResource NitroSlider}" />
+                            <TextBlock Text="{x:Bind ViewModel.ActiveProfile.Brightness, Mode=OneWay, Converter={StaticResource FloatToPercentConverter}}"
+                                       Style="{StaticResource NitroTextBlockBodyStrong}" Width="50" TextAlignment="Right" />
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Saturation -->
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                            <TextBlock Text="Saturation" Style="{StaticResource NitroTextBlockBody}" Width="100" />
+                            <Slider x:Name="SaturationSlider"
+                                    Minimum="0" Maximum="2" Value="{x:Bind ViewModel.ActiveProfile.Saturation, Mode=TwoWay}"
+                                    StepFrequency="0.1" Style="{StaticResource NitroSlider}" />
+                            <TextBlock Text="{x:Bind ViewModel.ActiveProfile.Saturation, Mode=OneWay, Converter={StaticResource FloatToPercentConverter}}"
+                                       Style="{StaticResource NitroTextBlockBodyStrong}" Width="50" TextAlignment="Right" />
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Transition Speed -->
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                            <TextBlock Text="Transition Speed" Style="{StaticResource NitroTextBlockBody}" Width="100" />
+                            <Slider x:Name="TransitionSlider"
+                                    Minimum="0" Maximum="1" Value="{x:Bind ViewModel.ActiveProfile.TransitionSpeed, Mode=TwoWay}"
+                                    StepFrequency="0.05" Style="{StaticResource NitroSlider}" />
+                            <TextBlock Text="{x:Bind ViewModel.ActiveProfile.TransitionSpeed, Mode=OneWay, Converter={StaticResource FloatToPercentConverter}}"
+                                       Style="{StaticResource NitroTextBlockBodyStrong}" Width="50" TextAlignment="Right" />
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Smoothing -->
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                            <TextBlock Text="Smoothing" Style="{StaticResource NitroTextBlockBody}" Width="100" />
+                            <Slider x:Name="SmoothingSlider"
+                                    Minimum="0" Maximum="1" Value="{x:Bind ViewModel.ActiveProfile.Smoothing, Mode=TwoWay}"
+                                    StepFrequency="0.05" Style="{StaticResource NitroSlider}" />
+                            <TextBlock Text="{x:Bind ViewModel.ActiveProfile.Smoothing, Mode=OneWay, Converter={StaticResource FloatToPercentConverter}}"
+                                       Style="{StaticResource NitroTextBlockBodyStrong}" Width="50" TextAlignment="Right" />
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Advanced Controls -->
+            <Border Style="{StaticResource NitroCard}">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="ADVANCED" Style="{StaticResource NitroSectionHeader}" />
+
+                    <!-- Dark Suppression -->
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                            <TextBlock Text="Dark Suppression" Style="{StaticResource NitroTextBlockBody}" Width="140" />
+                            <Slider Minimum="0" Maximum="0.5" Value="{x:Bind ViewModel.ActiveProfile.DarkSuppression, Mode=TwoWay}"
+                                    StepFrequency="0.05" Style="{StaticResource NitroSlider}" />
+                            <TextBlock Text="{x:Bind ViewModel.ActiveProfile.DarkSuppression, Mode=OneWay, Converter={StaticResource FloatToPercentConverter}}"
+                                       Style="{StaticResource NitroTextBlockBodyStrong}" Width="50" TextAlignment="Right" />
+                        </Grid>
+                        <TextBlock Text="Suppress very dark pixels from color analysis"
+                                   Style="{StaticResource NitroTextBlockCaption}" Margin="140,0,0,0" />
+                    </StackPanel>
+
+                    <!-- Highlight Suppression -->
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                            <TextBlock Text="Highlight Suppression" Style="{StaticResource NitroTextBlockBody}" Width="140" />
+                            <Slider Minimum="0.5" Maximum="1" Value="{x:Bind ViewModel.ActiveProfile.HighlightSuppression, Mode=TwoWay}"
+                                    StepFrequency="0.05" Style="{StaticResource NitroSlider}" />
+                            <TextBlock Text="{x:Bind ViewModel.ActiveProfile.HighlightSuppression, Mode=OneWay, Converter={StaticResource FloatToPercentConverter}}"
+                                       Style="{StaticResource NitroTextBlockBodyStrong}" Width="50" TextAlignment="Right" />
+                        </Grid>
+                        <TextBlock Text="Suppress very bright pixels from color analysis"
+                                   Style="{StaticResource NitroTextBlockCaption}" Margin="140,0,0,0" />
+                    </StackPanel>
+
+                    <!-- Scene Change Threshold -->
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                            <TextBlock Text="Scene Change Sensitivity" Style="{StaticResource NitroTextBlockBody}" Width="140" />
+                            <Slider Minimum="0" Maximum="1" Value="{x:Bind ViewModel.ActiveProfile.SceneChangeThreshold, Mode=TwoWay}"
+                                    StepFrequency="0.05" Style="{StaticResource NitroSlider}" />
+                            <TextBlock Text="{x:Bind ViewModel.ActiveProfile.SceneChangeThreshold, Mode=OneWay, Converter={StaticResource FloatToPercentConverter}}"
+                                       Style="{StaticResource NitroTextBlockBodyStrong}" Width="50" TextAlignment="Right" />
+                        </Grid>
+                        <TextBlock Text="Threshold for detecting sudden scene changes"
+                                   Style="{StaticResource NitroTextBlockCaption}" Margin="140,0,0,0" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Live Preview -->
+            <Border Style="{StaticResource NitroCard}">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="LIVE PREVIEW" Style="{StaticResource NitroSectionHeader}" />
+
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="24" VerticalAlignment="Center">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Screen" Style="{StaticResource NitroTextBlockSubtitle}" />
+                            <Border x:Name="LiveScreenPreview" Width="160" Height="90" CornerRadius="4"
+                                    Background="{StaticResource NitroBackgroundDarkBrush}"
+                                    BorderBrush="{StaticResource NitroBorderMediumBrush}" BorderThickness="1">
+                                <Border.Background>
+                                    <SolidColorBrush x:Name="LiveScreenBrush" Color="Black" />
+                                </Border.Background>
+                            </Border>
+                            <TextBlock x:Name="LiveScreenHex" Text="#" Style="{StaticResource NitroTextBlockBodyStrong}" HorizontalAlignment="Center" />
+                        </StackPanel>
+
+                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE72A;" FontSize="24"
+                                  Foreground="{StaticResource NitroRedBrush}" VerticalAlignment="Center" />
+
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Keyboard" Style="{StaticResource NitroTextBlockSubtitle}" />
+                            <Border x:Name="LiveKeyboardPreview" Width="160" Height="90" CornerRadius="4"
+                                    Background="{StaticResource NitroBackgroundDarkBrush}"
+                                    BorderBrush="{StaticResource NitroBorderMediumBrush}" BorderThickness="1">
+                                <Border.Background>
+                                    <SolidColorBrush x:Name="LiveKeyboardBrush" Color="Black" />
+                                </Border.Background>
+                            </Border>
+                            <TextBlock x:Name="LiveKeyboardHex" Text="#" Style="{StaticResource NitroTextBlockBodyStrong}" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Capture Settings -->
+            <Border Style="{StaticResource NitroCard}">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="CAPTURE SETTINGS" Style="{StaticResource NitroSectionHeader}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Capture FPS" Style="{StaticResource NitroTextBlockBody}" />
+                            <ComboBox x:Name="CaptureFpsComboBox"
+                                      SelectedItem="{x:Bind ViewModel.ActiveProfile.CaptureFps, Mode=TwoWay}"
+                                      Style="{StaticResource NitroComboBox}" HorizontalAlignment="Stretch">
+                                <x:Int32>15</x:Int32>
+                                <x:Int32>30</x:Int32>
+                                <x:Int32>60</x:Int32>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Output FPS" Style="{StaticResource NitroTextBlockBody}" />
+                            <ComboBox x:Name="OutputFpsComboBox"
+                                      SelectedItem="{x:Bind ViewModel.ActiveProfile.OutputFps, Mode=TwoWay}"
+                                      Style="{StaticResource NitroComboBox}" HorizontalAlignment="Stretch">
+                                <x:Int32>30</x:Int32>
+                                <x:Int32>60</x:Int32>
+                                <x:Int32>120</x:Int32>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Backend" Style="{StaticResource NitroTextBlockBody}" />
+                            <ComboBox x:Name="BackendComboBox"
+                                      ItemsSource="{x:Bind ViewModel.AvailableBackends, Mode=OneWay}"
+                                      SelectedItem="{x:Bind ViewModel.CaptureConfig.Backend, Mode=TwoWay}"
+                                      Style="{StaticResource NitroComboBox}" HorizontalAlignment="Stretch">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="x:String">
+                                        <TextBlock Text="{x:Bind}" Style="{StaticResource NitroTextBlockBody}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Downscale Factor" Style="{StaticResource NitroTextBlockBody}" />
+                            <ComboBox x:Name="DownscaleComboBox"
+                                      SelectedItem="{x:Bind ViewModel.CaptureConfig.DownscaleFactor, Mode=TwoWay}"
+                                      Style="{StaticResource NitroComboBox}" HorizontalAlignment="Stretch">
+                                <x:Double>1.0</x:Double>
+                                <x:Double>0.75</x:Double>
+                                <x:Double>0.5</x:Double>
+                                <x:Double>0.25</x:Double>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <CheckBox Content="Allow HDR Capture" IsChecked="{x:Bind ViewModel.CaptureConfig.AllowHDR, Mode=TwoWay}"
+                                  Style="{StaticResource NitroCheckBox}" />
+                        <CheckBox Content="Capture Cursor" IsChecked="{x:Bind ViewModel.CaptureConfig.CaptureCursor, Mode=TwoWay}"
+                                  Style="{StaticResource NitroCheckBox}" />
+                        <CheckBox Content="Hardware Acceleration" IsChecked="{x:Bind ViewModel.CaptureConfig.PreferHardwareAcceleration, Mode=TwoWay}"
+                                  Style="{StaticResource NitroCheckBox}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>
