@@ -4,7 +4,6 @@ project(NitroLight.Color LANGUAGES CXX)
 
 # Sources
 set(COLOR_SOURCES
-    ColorExtraction.hpp
     ColorExtraction.cpp
 )
 
@@ -13,7 +12,7 @@ set(COLOR_HEADERS
     ColorExtraction.hpp
 )
 
-# Create static library
+# Create shared library (DLL)
 add_library(NitroLight.Color STATIC ${COLOR_SOURCES} ${COLOR_HEADERS})
 
 # Target properties
@@ -23,7 +22,6 @@ target_include_directories(NitroLight.Color
         $<INSTALL_INTERFACE:include>
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}
-        ${CMAKE_SOURCE_DIR}/src/NitroLight.Core
 )
 
 target_compile_definitions(NitroLight.Color

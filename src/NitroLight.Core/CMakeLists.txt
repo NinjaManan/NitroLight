@@ -28,7 +28,6 @@ target_include_directories(NitroLight.Core
 
 target_compile_definitions(NitroLight.Core
     PRIVATE
-        NITROLIGHT_CORE_EXPORTS
         WIN32
         _WINDOWS
         _CRT_SECURE_NO_WARNINGS

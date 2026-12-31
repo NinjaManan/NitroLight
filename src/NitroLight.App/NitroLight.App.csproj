@@ -5,13 +5,12 @@
     <RootNamespace>NitroLight.App</RootNamespace>
     <AssemblyName>NitroLight</AssemblyName>
     <OutputType>WinExe</OutputType>
-    <UseMaui>true</UseMaui>
-    <SingleProject>true</SingleProject>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
     <PlatformTarget>x64</PlatformTarget>
     <Platforms>x64</Platforms>
+    <UseWPF>true</UseWPF>
     <ApplicationIcon>..\..\assets\NitroLight.ico</ApplicationIcon>
     <AssemblyTitle>NitroLight</AssemblyTitle>
     <AssemblyDescription>Real-time screen-to-keyboard RGB synchronization for Acer Nitro laptops</AssemblyDescription>
@@ -21,13 +20,11 @@
     <Version>1.0.0.0</Version>
     <FileVersion>1.0.0.0</FileVersion>
     <InformationalVersion>1.0.0</InformationalVersion>
-    <WindowsPackageType>None</WindowsPackageType>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Maui.Controls" Version="8.0.100" />
-    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
   </ItemGroup>
 
   <ItemGroup>

@@ -8,7 +8,7 @@
     xmlns:views="using:NitroLight.UI.Views"
     xmlns:models="using:NitroLight.UI.Models"
     Background="{ThemeResource NitroBackgroundDarkestBrush}"
-    ExtendsContentIntoTitleBar="True"
+    
     Title="NitroLight">
 
     <Grid>

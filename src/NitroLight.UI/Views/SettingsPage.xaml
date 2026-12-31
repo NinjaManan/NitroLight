@@ -9,15 +9,15 @@
     Background="Transparent">
 
     <ScrollViewer Style="{StaticResource NitroScrollViewer}" Padding="24">
-        <StackPanel Spacing="24" MaxWidth="700">
+        <StackPanel Margin="24" MaxWidth="700">
 
             <!-- General Settings -->
             <Border Style="{StaticResource NitroCard}">
-                <StackPanel Spacing="16">
+                <StackPanel Margin="16">
                     <TextBlock Text="GENERAL" Style="{StaticResource NitroSectionHeader}" />
 
-                    <StackPanel Spacing="8">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Start Minimized" Style="{StaticResource NitroTextBlockBody}" Width="200" />
                             <ToggleSwitch IsOn="{x:Bind ViewModel.AppConfig.StartMinimized, Mode=TwoWay}"
                                           Style="{StaticResource NitroToggleSwitch}" />
@@ -26,8 +26,8 @@
                                    Style="{StaticResource NitroTextBlockCaption}" Margin="200,0,0,0" />
                     </StackPanel>
 
-                    <StackPanel Spacing="8">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Start with Windows" Style="{StaticResource NitroTextBlockBody}" Width="200" />
                             <ToggleSwitch IsOn="{x:Bind ViewModel.AppConfig.StartWithWindows, Mode=TwoWay}"
                                           Style="{StaticResource NitroToggleSwitch}"
@@ -37,8 +37,8 @@
                                    Style="{StaticResource NitroTextBlockCaption}" Margin="200,0,0,0" />
                     </StackPanel>
 
-                    <StackPanel Spacing="8">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Minimize to Tray" Style="{StaticResource NitroTextBlockBody}" Width="200" />
                             <ToggleSwitch IsOn="{x:Bind ViewModel.AppConfig.MinimizeToTray, Mode=TwoWay}"
                                           Style="{StaticResource NitroToggleSwitch}" />
@@ -47,8 +47,8 @@
                                    Style="{StaticResource NitroTextBlockCaption}" Margin="200,0,0,0" />
                     </StackPanel>
 
-                    <StackPanel Spacing="8">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Enable Logging" Style="{StaticResource NitroTextBlockBody}" Width="200" />
                             <ToggleSwitch IsOn="{x:Bind ViewModel.AppConfig.EnableLogging, Mode=TwoWay}"
                                           Style="{StaticResource NitroToggleSwitch}" />
@@ -57,8 +57,8 @@
                                    Style="{StaticResource NitroTextBlockCaption}" Margin="200,0,0,0" />
                     </StackPanel>
 
-                    <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.AppConfig.EnableLogging, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8" Visibility="{x:Bind ViewModel.AppConfig.EnableLogging, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Log Level" Style="{StaticResource NitroTextBlockBody}" Width="200" />
                             <ComboBox x:Name="LogLevelComboBox"
                                       SelectedItem="{x:Bind ViewModel.AppConfig.LogLevel, Mode=TwoWay}"
@@ -77,11 +77,11 @@
 
             <!-- Performance Settings -->
             <Border Style="{StaticResource NitroCard}">
-                <StackPanel Spacing="16">
+                <StackPanel Margin="16">
                     <TextBlock Text="PERFORMANCE" Style="{StaticResource NitroSectionHeader}" />
 
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
-                        <StackPanel Spacing="8">
+                    <Grid ColumnDefinitions="*,*" ColumnMargin="16">
+                        <StackPanel Margin="8">
                             <TextBlock Text="Global Capture FPS" Style="{StaticResource NitroTextBlockBody}" />
                             <ComboBox SelectedItem="{x:Bind ViewModel.AppConfig.GlobalCaptureFps, Mode=TwoWay}"
                                       Style="{StaticResource NitroComboBox}" HorizontalAlignment="Stretch">
@@ -91,7 +91,7 @@
                             </ComboBox>
                         </StackPanel>
 
-                        <StackPanel Spacing="8">
+                        <StackPanel Margin="8">
                             <TextBlock Text="Global Output FPS" Style="{StaticResource NitroTextBlockBody}" />
                             <ComboBox SelectedItem="{x:Bind ViewModel.AppConfig.GlobalOutputFps, Mode=TwoWay}"
                                       Style="{StaticResource NitroComboBox}" HorizontalAlignment="Stretch">
@@ -102,8 +102,8 @@
                         </StackPanel>
                     </Grid>
 
-                    <StackPanel Spacing="8">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Throttle on Battery" Style="{StaticResource NitroTextBlockBody}" Width="200" />
                             <ToggleSwitch IsOn="{x:Bind ViewModel.AppConfig.ThrottleOnBattery, Mode=TwoWay}"
                                           Style="{StaticResource NitroToggleSwitch}" />
@@ -112,8 +112,8 @@
                                    Style="{StaticResource NitroTextBlockCaption}" Margin="200,0,0,0" />
                     </StackPanel>
 
-                    <StackPanel Spacing="8">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Pause in Background" Style="{StaticResource NitroTextBlockBody}" Width="200" />
                             <ToggleSwitch IsOn="{x:Bind ViewModel.AppConfig.PauseWhenMinimized, Mode=TwoWay}"
                                           Style="{StaticResource NitroToggleSwitch}" />
@@ -126,11 +126,11 @@
 
             <!-- Keyboard Settings -->
             <Border Style="{StaticResource NitroCardAccent}">
-                <StackPanel Spacing="16">
+                <StackPanel Margin="16">
                     <TextBlock Text="KEYBOARD" Style="{StaticResource NitroSectionHeader}" />
 
-                    <StackPanel Spacing="8">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Default Brightness" Style="{StaticResource NitroTextBlockBody}" Width="200" />
                             <Slider Minimum="0" Maximum="1" Value="{x:Bind ViewModel.AppConfig.DefaultBrightness, Mode=TwoWay}"
                                     StepFrequency="0.05" Style="{StaticResource NitroSlider}" />
@@ -139,8 +139,8 @@
                         </Grid>
                     </StackPanel>
 
-                    <StackPanel Spacing="8">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Transition Time (ms)" Style="{StaticResource NitroTextBlockBody}" Width="200" />
                             <Slider Minimum="0" Maximum="2000" Value="{x:Bind ViewModel.AppConfig.DefaultTransitionMs, Mode=TwoWay}"
                                     StepFrequency="50" Style="{StaticResource NitroSlider}" />
@@ -149,8 +149,8 @@
                         </Grid>
                     </StackPanel>
 
-                    <StackPanel Spacing="8">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Save to Device Memory" Style="{StaticResource NitroTextBlockBody}" Width="200" />
                             <ToggleSwitch IsOn="{x:Bind ViewModel.AppConfig.SaveToDeviceMemory, Mode=TwoWay}"
                                           Style="{StaticResource NitroToggleSwitch}" />
@@ -166,15 +166,15 @@
 
             <!-- About -->
             <Border Style="{StaticResource NitroCard}">
-                <StackPanel Spacing="16">
+                <StackPanel Margin="16">
                     <TextBlock Text="ABOUT" Style="{StaticResource NitroSectionHeader}" />
 
-                    <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Margin="16" VerticalAlignment="Center">
                         <Border Width="48" Height="48" CornerRadius="4" Background="{StaticResource NitroRedBrush}">
                             <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE3AF;" FontSize="24" Foreground="White"
                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
-                        <StackPanel Spacing="4" VerticalAlignment="Center">
+                        <StackPanel Margin="4" VerticalAlignment="Center">
                             <TextBlock Text="NitroLight" Style="{StaticResource NitroTextBlockTitle}" FontSize="18" />
                             <TextBlock Text="Version 1.0.0" Style="{StaticResource NitroTextBlockBody}" />
                             <TextBlock Text="Real-time screen-to-keyboard RGB synchronization for Acer Nitro laptops"
@@ -184,7 +184,7 @@
 
                     <Rectangle Style="{StaticResource NitroSeparator}" />
 
-                    <StackPanel Orientation="Horizontal" Spacing="12">
+                    <StackPanel Orientation="Horizontal" Margin="12">
                         <Button Content="View License" Style="{StaticResource NitroButtonTertiary}" Click="ViewLicense_Click" />
                         <Button Content="Check for Updates" Style="{StaticResource NitroButtonTertiary}" Click="CheckUpdates_Click" />
                         <Button Content="Report Issue" Style="{StaticResource NitroButtonTertiary}" Click="ReportIssue_Click" />
@@ -197,17 +197,17 @@
 
             <!-- Danger Zone -->
             <Border Style="{StaticResource NitroCard}" BorderBrush="{StaticResource NitroErrorBrush}" BorderThickness="1,0,0,0">
-                <StackPanel Spacing="16">
+                <StackPanel Margin="16">
                     <TextBlock Text="DANGER ZONE" Style="{StaticResource NitroSectionHeader}" Foreground="{StaticResource NitroErrorBrush}" />
 
-                    <StackPanel Spacing="8">
+                    <StackPanel Margin="8">
                         <Button Content="Reset All Settings" Style="{StaticResource NitroButtonDanger}"
                                 HorizontalAlignment="Left" Click="ResetSettings_Click" />
                         <TextBlock Text="This will reset all profiles, settings, and configurations to defaults."
                                    Style="{StaticResource NitroTextBlockCaption}" Foreground="{StaticResource NitroTextMutedBrush}" />
                     </StackPanel>
 
-                    <StackPanel Spacing="8">
+                    <StackPanel Margin="8">
                         <Button Content="Clear Logs" Style="{StaticResource NitroButtonDanger}"
                                 HorizontalAlignment="Left" Click="ClearLogs_Click" />
                         <TextBlock Text="Delete all log files."

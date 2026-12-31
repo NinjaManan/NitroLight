@@ -9,20 +9,20 @@
     Background="Transparent">
 
     <ScrollViewer Style="{StaticResource NitroScrollViewer}" Padding="24">
-        <StackPanel Spacing="20" MaxWidth="900">
+        <StackPanel Margin="20" MaxWidth="900">
 
             <!-- Status Overview Cards -->
             <Border Style="{StaticResource NitroCard}">
                 <Grid ColumnDefinitions="*,*,*,*">
                     <!-- Current Mode -->
-                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="12" VerticalAlignment="Center">
                         <Border Width="40" Height="40" CornerRadius="4"
                                 Background="{StaticResource NitroRedMutedBrush}">
                             <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE3AF;"
                                       FontSize="18" Foreground="{StaticResource NitroRedBrush}"
                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
-                        <StackPanel Spacing="2">
+                        <StackPanel Margin="2">
                             <TextBlock Text="CURRENT MODE" Style="{StaticResource NitroTextBlockCaption}" />
                             <TextBlock x:Name="ModeText" Text="{x:Bind ViewModel.CurrentModeText, Mode=OneWay}"
                                        Style="{StaticResource NitroTextBlockTitle}" FontSize="16" />
@@ -30,14 +30,14 @@
                     </StackPanel>
 
                     <!-- Screen Color -->
-                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="12" VerticalAlignment="Center">
                         <Border x:Name="ScreenColorPreview" Width="40" Height="40" CornerRadius="4"
                                 Style="{StaticResource NitroColorPreview}">
                             <Border.Background>
                                 <SolidColorBrush x:Name="ScreenColorBrush" Color="Black" />
                             </Border.Background>
                         </Border>
-                        <StackPanel Spacing="2">
+                        <StackPanel Margin="2">
                             <TextBlock Text="SCREEN COLOR" Style="{StaticResource NitroTextBlockCaption}" />
                             <TextBlock x:Name="ScreenColorHex" Text="{x:Bind ViewModel.CurrentScreenColor, Mode=OneWay}"
                                        Style="{StaticResource NitroTextBlockTitle}" FontSize="16" />
@@ -45,14 +45,14 @@
                     </StackPanel>
 
                     <!-- Keyboard Color -->
-                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="12" VerticalAlignment="Center">
                         <Border x:Name="KeyboardColorPreview" Width="40" Height="40" CornerRadius="4"
                                 Style="{StaticResource NitroColorPreview}">
                             <Border.Background>
                                 <SolidColorBrush x:Name="KeyboardColorBrush" Color="Black" />
                             </Border.Background>
                         </Border>
-                        <StackPanel Spacing="2">
+                        <StackPanel Margin="2">
                             <TextBlock Text="KEYBOARD COLOR" Style="{StaticResource NitroTextBlockCaption}" />
                             <TextBlock x:Name="KeyboardColorHex" Text="{x:Bind ViewModel.CurrentKeyboardColor, Mode=OneWay}"
                                        Style="{StaticResource NitroTextBlockTitle}" FontSize="16" />
@@ -60,14 +60,14 @@
                     </StackPanel>
 
                     <!-- Brightness -->
-                    <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="12" VerticalAlignment="Center">
                         <Border Width="40" Height="40" CornerRadius="4"
                                 Background="{StaticResource NitroRedMutedBrush}">
                             <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE706;"
                                       FontSize="18" Foreground="{StaticResource NitroRedBrush}"
                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
-                        <StackPanel Spacing="2">
+                        <StackPanel Margin="2">
                             <TextBlock Text="BRIGHTNESS" Style="{StaticResource NitroTextBlockCaption}" />
                             <TextBlock x:Name="BrightnessText" Text="{x:Bind ViewModel.CurrentBrightness, Mode=OneWay,
                                            Converter={StaticResource ByteToPercentConverter}}"
@@ -78,11 +78,11 @@
             </Border>
 
             <!-- Main Content Grid -->
-            <Grid ColumnDefinitions="2*,*" RowDefinitions="Auto,*,Auto" RowSpacing="20" ColumnSpacing="20">
+            <Grid ColumnDefinitions="2*,*" RowDefinitions="Auto,*,Auto" RowMargin="20" ColumnMargin="20">
 
                 <!-- Keyboard Preview (Large) -->
                 <Border Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Style="{StaticResource NitroCard}">
-                    <StackPanel Spacing="16">
+                    <StackPanel Margin="16">
                         <TextBlock Text="KEYBOARD PREVIEW" Style="{StaticResource NitroSectionHeader}" />
 
                         <!-- Keyboard visualization -->
@@ -99,12 +99,12 @@
                         <ItemsControl x:Name="ZoneLegend" ItemsSource="{x:Bind ViewModel.KeyboardCapabilities.Zones, Mode=OneWay}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
-                                    <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center" />
+                                    <StackPanel Orientation="Horizontal" Margin="16" HorizontalAlignment="Center" />
                                 </ItemsPanelTemplate>
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="models:KeyboardZone">
-                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <StackPanel Orientation="Horizontal" Margin="8">
                                         <Border Width="16" Height="16" CornerRadius="2"
                                                 BorderBrush="{StaticResource NitroBorderMediumBrush}"
                                                 BorderThickness="1">
@@ -122,10 +122,10 @@
 
                 <!-- Performance Stats -->
                 <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource NitroCard}">
-                    <StackPanel Spacing="12">
+                    <StackPanel Margin="12">
                         <TextBlock Text="PERFORMANCE" Style="{StaticResource NitroSectionHeader}" />
 
-                        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="8" ColumnSpacing="12">
+                        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" RowMargin="8" ColumnMargin="12">
                             <TextBlock Grid.Row="0" Grid.Column="0" Text="Capture FPS:" Style="{StaticResource NitroTextBlockBody}" />
                             <TextBlock Grid.Row="0" Grid.Column="1" Text="{x:Bind ViewModel.CurrentCaptureFps, Mode=OneWay}" Style="{StaticResource NitroTextBlockBodyStrong}" />
 
@@ -141,7 +141,7 @@
 
                         <Rectangle Style="{StaticResource NitroSeparator}" />
 
-                        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="8" ColumnSpacing="12">
+                        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" RowMargin="8" ColumnMargin="12">
                             <TextBlock Grid.Row="0" Grid.Column="0" Text="Frames Captured:" Style="{StaticResource NitroTextBlockBody}" />
                             <TextBlock Grid.Row="0" Grid.Column="1" Text="{x:Bind ViewModel.CaptureStats.FramesCaptured, Mode=OneWay}" Style="{StaticResource NitroTextBlockBodyStrong}" />
 
@@ -156,21 +156,21 @@
 
                 <!-- Active Profile Info -->
                 <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource NitroCardAccent}">
-                    <StackPanel Spacing="12">
+                    <StackPanel Margin="12">
                         <TextBlock Text="ACTIVE PROFILE" Style="{StaticResource NitroSectionHeader}" />
 
-                        <StackPanel x:Name="ProfileInfo" Spacing="8">
-                            <StackPanel Orientation="Horizontal" Spacing="12">
+                        <StackPanel x:Name="ProfileInfo" Margin="8">
+                            <StackPanel Orientation="Horizontal" Margin="12">
                                 <Border Width="32" Height="32" CornerRadius="4" Background="{StaticResource NitroRedBrush}">
                                     <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE81E;" FontSize="14" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
-                                <StackPanel Spacing="2">
+                                <StackPanel Margin="2">
                                     <TextBlock Text="{x:Bind ViewModel.ActiveProfile.Name, Mode=OneWay}" Style="{StaticResource NitroTextBlockTitle}" FontSize="16" />
                                     <TextBlock Text="{x:Bind ViewModel.ActiveProfile.Description, Mode=OneWay}" Style="{StaticResource NitroTextBlockCaption}" />
                                 </StackPanel>
                             </StackPanel>
 
-                            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="6" ColumnSpacing="12">
+                            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowMargin="6" ColumnMargin="12">
                                 <TextBlock Grid.Row="0" Grid.Column="0" Text="Mode:" Style="{StaticResource NitroTextBlockBody}" />
                                 <TextBlock Grid.Row="0" Grid.Column="1" Text="{x:Bind ViewModel.ActiveProfile.Mode, Mode=OneWay}" Style="{StaticResource NitroTextBlockBodyStrong}" />
 
@@ -195,11 +195,11 @@
 
                 <!-- Color Extraction Details -->
                 <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource NitroCard}">
-                    <StackPanel Spacing="16">
+                    <StackPanel Margin="16">
                         <TextBlock Text="COLOR EXTRACTION" Style="{StaticResource NitroSectionHeader}" />
 
-                        <Grid ColumnDefinitions="*,*,*,*,*" ColumnSpacing="16">
-                            <StackPanel Grid.Column="0" Spacing="4">
+                        <Grid ColumnDefinitions="*,*,*,*,*" ColumnMargin="16">
+                            <StackPanel Grid.Column="0" Margin="4">
                                 <TextBlock Text="DOMINANT" Style="{StaticResource NitroTextBlockCaption}" />
                                 <Border Height="40" CornerRadius="4" Style="{StaticResource NitroColorPreviewLarge}">
                                     <Border.Background>
@@ -209,7 +209,7 @@
                                 <TextBlock x:Name="DominantHex" Text="#" Style="{StaticResource NitroTextBlockBodyStrong}" HorizontalAlignment="Center" Margin="0,4,0,0" />
                             </StackPanel>
 
-                            <StackPanel Grid.Column="1" Spacing="4">
+                            <StackPanel Grid.Column="1" Margin="4">
                                 <TextBlock Text="AVERAGE" Style="{StaticResource NitroTextBlockCaption}" />
                                 <Border Height="40" CornerRadius="4" Style="{StaticResource NitroColorPreviewLarge}">
                                     <Border.Background>
@@ -219,7 +219,7 @@
                                 <TextBlock x:Name="AverageHex" Text="#" Style="{StaticResource NitroTextBlockBodyStrong}" HorizontalAlignment="Center" Margin="0,4,0,0" />
                             </StackPanel>
 
-                            <StackPanel Grid.Column="2" Spacing="4">
+                            <StackPanel Grid.Column="2" Margin="4">
                                 <TextBlock Text="WEIGHTED" Style="{StaticResource NitroTextBlockCaption}" />
                                 <Border Height="40" CornerRadius="4" Style="{StaticResource NitroColorPreviewLarge}">
                                     <Border.Background>
@@ -229,7 +229,7 @@
                                 <TextBlock x:Name="WeightedHex" Text="#" Style="{StaticResource NitroTextBlockBodyStrong}" HorizontalAlignment="Center" Margin="0,4,0,0" />
                             </StackPanel>
 
-                            <StackPanel Grid.Column="3" Spacing="4">
+                            <StackPanel Grid.Column="3" Margin="4">
                                 <TextBlock Text="CONFIDENCE" Style="{StaticResource NitroTextBlockCaption}" />
                                 <Border Height="40" CornerRadius="4" Style="{StaticResource NitroColorPreviewLarge}">
                                     <Border.Background>
@@ -239,7 +239,7 @@
                                 <TextBlock x:Name="ConfidenceText" Text="0%" Style="{StaticResource NitroTextBlockBodyStrong}" HorizontalAlignment="Center" Margin="0,4,0,0" />
                             </StackPanel>
 
-                            <StackPanel Grid.Column="4" Spacing="4">
+                            <StackPanel Grid.Column="4" Margin="4">
                                 <TextBlock Text="SCENE CHANGE" Style="{StaticResource NitroTextBlockCaption}" />
                                 <Border Height="40" CornerRadius="4" Style="{StaticResource NitroColorPreviewLarge}">
                                     <Border.Background>

@@ -80,11 +80,14 @@ find_library(SHELL32_LIB shell32)
 find_library(WINSPOOL_LIB winspool)
 find_library(COMDLG32_LIB comdlg32)
 
-# Add subdirectories
+# Add subdirectories for libraries
 add_subdirectory(src/NitroLight.Core)
 add_subdirectory(src/NitroLight.Capture)
 add_subdirectory(src/NitroLight.Color)
 add_subdirectory(src/NitroLight.Keyboard)
+
+# Add CLI executable
+add_subdirectory(src/NitroLight.CLI)
 
 # Enable testing (disabled for now - requires GTest)
 # enable_testing()

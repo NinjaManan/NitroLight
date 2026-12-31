@@ -1,0 +1,10 @@
+^C:\USERS\NINJAMANAN\DOCUMENTS\PROGRAMMING\NITROLIGHT\BUILDNATIVE\CMAKEFILES\218EB1313F7C52501E638BF34C34A23A\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/NinjaManan/Documents/programming/NitroLight -BC:/Users/NinjaManan/Documents/programming/NitroLight/buildnative --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/NinjaManan/Documents/programming/NitroLight/buildnative/NitroLight.slnx
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

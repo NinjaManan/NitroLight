@@ -1,0 +1,4 @@
+C:\Users\NinjaManan\Documents\programming\NitroLight\src\NitroLight.Console\obj\Debug\net8.0-windows10.0.19041.0\NitroLight.Console.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\NinjaManan\Documents\programming\NitroLight\src\NitroLight.Console\obj\Debug\net8.0-windows10.0.19041.0\NitroLight.Console.AssemblyInfoInputs.cache
+C:\Users\NinjaManan\Documents\programming\NitroLight\src\NitroLight.Console\obj\Debug\net8.0-windows10.0.19041.0\NitroLight.Console.AssemblyInfo.cs
+C:\Users\NinjaManan\Documents\programming\NitroLight\src\NitroLight.Console\obj\Debug\net8.0-windows10.0.19041.0\NitroLight.Console.csproj.CoreCompileInputs.cache

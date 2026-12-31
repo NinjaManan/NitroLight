@@ -4,10 +4,9 @@ project(NitroLight.Capture LANGUAGES CXX)
 
 # Sources
 set(CAPTURE_SOURCES
-    ScreenCapture.hpp
-    GraphicsCapture.cpp
-    DesktopDuplication.cpp
     CaptureHelpers.cpp
+    DesktopDuplication.cpp
+    GraphicsCapture.cpp
 )
 
 # Headers
@@ -15,7 +14,7 @@ set(CAPTURE_HEADERS
     ScreenCapture.hpp
 )
 
-# Create static library
+# Create shared library (DLL)
 add_library(NitroLight.Capture STATIC ${CAPTURE_SOURCES} ${CAPTURE_HEADERS})
 
 # Target properties
@@ -25,7 +24,6 @@ target_include_directories(NitroLight.Capture
         $<INSTALL_INTERFACE:include>
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}
-        ${CMAKE_SOURCE_DIR}/src/NitroLight.Core
 )
 
 target_compile_definitions(NitroLight.Capture
@@ -47,12 +45,13 @@ target_compile_options(NitroLight.Capture
         /wd4201
 )
 
-# Link libraries
+# Link libraries - let CMake find standard Windows libs automatically
 target_link_libraries(NitroLight.Capture
     PUBLIC
         NitroLight.Core
         ${D3D11_LIB}
         ${DXGI_LIB}
+        ${D3DCOMPILER_LIB}
 )
 
 # Install

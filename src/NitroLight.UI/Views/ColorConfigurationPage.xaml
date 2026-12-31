@@ -9,11 +9,11 @@
     Background="Transparent">
 
     <ScrollViewer Style="{StaticResource NitroScrollViewer}" Padding="24">
-        <StackPanel Spacing="24" MaxWidth="700">
+        <StackPanel Margin="24" MaxWidth="700">
 
             <!-- Color Algorithm Selection -->
             <Border Style="{StaticResource NitroCard}">
-                <StackPanel Spacing="16">
+                <StackPanel Margin="16">
                     <TextBlock Text="COLOR EXTRACTION ALGORITHM" Style="{StaticResource NitroSectionHeader}" />
 
                     <ComboBox x:Name="AlgorithmComboBox"
@@ -34,11 +34,11 @@
 
             <!-- Color Weighting -->
             <Border Style="{StaticResource NitroCard}">
-                <StackPanel Spacing="16">
+                <StackPanel Margin="16">
                     <TextBlock Text="COLOR WEIGHTING" Style="{StaticResource NitroSectionHeader}" />
 
-                    <StackPanel Spacing="8">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Saturation Weight" Style="{StaticResource NitroTextBlockBody}" Width="140" />
                             <Slider Minimum="0" Maximum="3" Value="{x:Bind ViewModel.ColorConfig.SaturationWeight, Mode=TwoWay}"
                                     StepFrequency="0.1" Style="{StaticResource NitroSlider}" />
@@ -49,8 +49,8 @@
                                    Style="{StaticResource NitroTextBlockCaption}" Margin="140,0,0,0" />
                     </StackPanel>
 
-                    <StackPanel Spacing="8">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Luminance Weight" Style="{StaticResource NitroTextBlockBody}" Width="140" />
                             <Slider Minimum="0" Maximum="3" Value="{x:Bind ViewModel.ColorConfig.LuminanceWeight, Mode=TwoWay}"
                                     StepFrequency="0.1" Style="{StaticResource NitroSlider}" />
@@ -61,8 +61,8 @@
                                    Style="{StaticResource NitroTextBlockCaption}" Margin="140,0,0,0" />
                     </StackPanel>
 
-                    <StackPanel Spacing="8">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Spatial Weighting" Style="{StaticResource NitroTextBlockBody}" Width="140" />
                             <ToggleSwitch IsOn="{x:Bind ViewModel.ColorConfig.UseSpatialWeighting, Mode=TwoWay}"
                                           Style="{StaticResource NitroToggleSwitch}" />
@@ -71,8 +71,8 @@
                                    Style="{StaticResource NitroTextBlockCaption}" Margin="140,0,0,0" />
                     </StackPanel>
 
-                    <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.ColorConfig.UseSpatialWeighting, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8" Visibility="{x:Bind ViewModel.ColorConfig.UseSpatialWeighting, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Spatial Sigma" Style="{StaticResource NitroTextBlockBody}" Width="140" />
                             <Slider Minimum="0.1" Maximum="1" Value="{x:Bind ViewModel.ColorConfig.SpatialSigma, Mode=TwoWay}"
                                     StepFrequency="0.05" Style="{StaticResource NitroSlider}" />
@@ -87,11 +87,11 @@
 
             <!-- Pixel Filtering -->
             <Border Style="{StaticResource NitroCard}">
-                <StackPanel Spacing="16">
+                <StackPanel Margin="16">
                     <TextBlock Text="PIXEL FILTERING" Style="{StaticResource NitroSectionHeader}" />
 
-                    <StackPanel Spacing="8">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Dark Threshold" Style="{StaticResource NitroTextBlockBody}" Width="140" />
                             <Slider Minimum="0" Maximum="0.5" Value="{x:Bind ViewModel.ColorConfig.DarkThreshold, Mode=TwoWay}"
                                     StepFrequency="0.01" Style="{StaticResource NitroSlider}" />
@@ -102,8 +102,8 @@
                                    Style="{StaticResource NitroTextBlockCaption}" Margin="140,0,0,0" />
                     </StackPanel>
 
-                    <StackPanel Spacing="8">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Highlight Threshold" Style="{StaticResource NitroTextBlockBody}" Width="140" />
                             <Slider Minimum="0.5" Maximum="1" Value="{x:Bind ViewModel.ColorConfig.HighlightThreshold, Mode=TwoWay}"
                                     StepFrequency="0.01" Style="{StaticResource NitroSlider}" />
@@ -118,19 +118,19 @@
 
             <!-- Temporal Smoothing -->
             <Border Style="{StaticResource NitroCard}">
-                <StackPanel Spacing="16">
+                <StackPanel Margin="16">
                     <TextBlock Text="TEMPORAL SMOOTHING" Style="{StaticResource NitroSectionHeader}" />
 
-                    <StackPanel Spacing="8">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Enable Smoothing" Style="{StaticResource NitroTextBlockBody}" Width="140" />
                             <ToggleSwitch IsOn="{x:Bind ViewModel.ColorConfig.EnableTemporalSmoothing, Mode=TwoWay}"
                                           Style="{StaticResource NitroToggleSwitch}" />
                         </Grid>
                     </StackPanel>
 
-                    <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.ColorConfig.EnableTemporalSmoothing, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8" Visibility="{x:Bind ViewModel.ColorConfig.EnableTemporalSmoothing, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Smoothing Factor" Style="{StaticResource NitroTextBlockBody}" Width="140" />
                             <Slider Minimum="0" Maximum="1" Value="{x:Bind ViewModel.ColorConfig.SmoothingFactor, Mode=TwoWay}"
                                     StepFrequency="0.05" Style="{StaticResource NitroSlider}" />
@@ -141,8 +141,8 @@
                                    Style="{StaticResource NitroTextBlockCaption}" Margin="140,0,0,0" />
                     </StackPanel>
 
-                    <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.ColorConfig.EnableTemporalSmoothing, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8" Visibility="{x:Bind ViewModel.ColorConfig.EnableTemporalSmoothing, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Transition Speed" Style="{StaticResource NitroTextBlockBody}" Width="140" />
                             <Slider Minimum="0" Maximum="1" Value="{x:Bind ViewModel.ColorConfig.TransitionSpeed, Mode=TwoWay}"
                                     StepFrequency="0.05" Style="{StaticResource NitroSlider}" />
@@ -153,8 +153,8 @@
                                    Style="{StaticResource NitroTextBlockCaption}" Margin="140,0,0,0" />
                     </StackPanel>
 
-                    <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.ColorConfig.EnableTemporalSmoothing, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8" Visibility="{x:Bind ViewModel.ColorConfig.EnableTemporalSmoothing, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Scene Change Threshold" Style="{StaticResource NitroTextBlockBody}" Width="140" />
                             <Slider Minimum="0" Maximum="1" Value="{x:Bind ViewModel.ColorConfig.SceneChangeThreshold, Mode=TwoWay}"
                                     StepFrequency="0.05" Style="{StaticResource NitroSlider}" />
@@ -169,11 +169,11 @@
 
             <!-- Output Adjustments -->
             <Border Style="{StaticResource NitroCard}">
-                <StackPanel Spacing="16">
+                <StackPanel Margin="16">
                     <TextBlock Text="OUTPUT ADJUSTMENTS" Style="{StaticResource NitroSectionHeader}" />
 
-                    <StackPanel Spacing="8">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Intensity" Style="{StaticResource NitroTextBlockBody}" Width="140" />
                             <Slider Minimum="0" Maximum="2" Value="{x:Bind ViewModel.ActiveProfile.Intensity, Mode=TwoWay}"
                                     StepFrequency="0.1" Style="{StaticResource NitroSlider}" />
@@ -184,8 +184,8 @@
                                    Style="{StaticResource NitroTextBlockCaption}" Margin="140,0,0,0" />
                     </StackPanel>
 
-                    <StackPanel Spacing="8">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Brightness" Style="{StaticResource NitroTextBlockBody}" Width="140" />
                             <Slider Minimum="0" Maximum="1" Value="{x:Bind ViewModel.ActiveProfile.Brightness, Mode=TwoWay}"
                                     StepFrequency="0.05" Style="{StaticResource NitroSlider}" />
@@ -196,8 +196,8 @@
                                    Style="{StaticResource NitroTextBlockCaption}" Margin="140,0,0,0" />
                     </StackPanel>
 
-                    <StackPanel Spacing="8">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Saturation" Style="{StaticResource NitroTextBlockBody}" Width="140" />
                             <Slider Minimum="0" Maximum="2" Value="{x:Bind ViewModel.ActiveProfile.Saturation, Mode=TwoWay}"
                                     StepFrequency="0.1" Style="{StaticResource NitroSlider}" />
@@ -213,11 +213,11 @@
             <!-- K-Means Settings -->
             <Border Style="{StaticResource NitroCard}"
                     Visibility="{x:Bind ViewModel.ActiveProfile.Algorithm, Converter={StaticResource AlgorithmToVisibilityConverter}, ConverterParameter=KMeansClustering}">
-                <StackPanel Spacing="16">
+                <StackPanel Margin="16">
                     <TextBlock Text="K-MEANS SETTINGS" Style="{StaticResource NitroSectionHeader}" />
 
-                    <StackPanel Spacing="8">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Clusters" Style="{StaticResource NitroTextBlockBody}" Width="140" />
                             <Slider Minimum="2" Maximum="10" Value="{x:Bind ViewModel.ColorConfig.KMeansClusters, Mode=TwoWay}"
                                     StepFrequency="1" Style="{StaticResource NitroSlider}" />
@@ -228,8 +228,8 @@
                                    Style="{StaticResource NitroTextBlockCaption}" Margin="140,0,0,0" />
                     </StackPanel>
 
-                    <StackPanel Spacing="8">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalAlignment="Center">
+                    <StackPanel Margin="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnMargin="12" VerticalAlignment="Center">
                             <TextBlock Text="Max Iterations" Style="{StaticResource NitroTextBlockBody}" Width="140" />
                             <Slider Minimum="5" Maximum="50" Value="{x:Bind ViewModel.ColorConfig.KMeansIterations, Mode=TwoWay}"
                                     StepFrequency="1" Style="{StaticResource NitroSlider}" />
@@ -244,11 +244,11 @@
 
             <!-- Processing Resolution -->
             <Border Style="{StaticResource NitroCard}">
-                <StackPanel Spacing="16">
+                <StackPanel Margin="16">
                     <TextBlock Text="PROCESSING RESOLUTION" Style="{StaticResource NitroSectionHeader}" />
 
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
-                        <StackPanel Spacing="8">
+                    <Grid ColumnDefinitions="*,*" ColumnMargin="16">
+                        <StackPanel Margin="8">
                             <TextBlock Text="Downscale Width" Style="{StaticResource NitroTextBlockBody}" />
                             <ComboBox SelectedItem="{x:Bind ViewModel.ColorConfig.DownscaleWidth, Mode=TwoWay}"
                                       Style="{StaticResource NitroComboBox}" HorizontalAlignment="Stretch">
@@ -259,7 +259,7 @@
                             </ComboBox>
                         </StackPanel>
 
-                        <StackPanel Spacing="8">
+                        <StackPanel Margin="8">
                             <TextBlock Text="Downscale Height" Style="{StaticResource NitroTextBlockBody}" />
                             <ComboBox SelectedItem="{x:Bind ViewModel.ColorConfig.DownscaleHeight, Mode=TwoWay}"
                                       Style="{StaticResource NitroComboBox}" HorizontalAlignment="Stretch">

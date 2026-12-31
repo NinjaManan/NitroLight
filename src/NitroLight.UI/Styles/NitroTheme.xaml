@@ -66,13 +66,13 @@
          ============================================================ -->
     <FontFamily x:Key="NitroFontFamily">Segoe UI Variable, Segoe UI, Sans-Serif</FontFamily>
 
-    <x:Double x:Key="NitroFontSizeCaption">11</x:Double>
-    <x:Double x:Key="NitroFontSizeBody">13</x:Double>
-    <x:Double x:Key="NitroFontSizeBodyLarge">14</x:Double>
-    <x:Double x:Key="NitroFontSizeSubtitle">15</x:Double>
-    <x:Double x:Key="NitroFontSizeTitle">18</x:Double>
-    <x:Double x:Key="NitroFontSizeHeading">22</x:Double>
-    <x:Double x:Key="NitroFontSizeDisplay">28</x:Double>
+    <sys:Double x:Key="NitroFontSizeCaption">11</sys:Double>
+    <sys:Double x:Key="NitroFontSizeBody">13</sys:Double>
+    <sys:Double x:Key="NitroFontSizeBodyLarge">14</sys:Double>
+    <sys:Double x:Key="NitroFontSizeSubtitle">15</sys:Double>
+    <sys:Double x:Key="NitroFontSizeTitle">18</sys:Double>
+    <sys:Double x:Key="NitroFontSizeHeading">22</sys:Double>
+    <sys:Double x:Key="NitroFontSizeDisplay">28</sys:Double>
 
     <FontWeight x:Key="NitroFontWeightLight">300</FontWeight>
     <FontWeight x:Key="NitroFontWeightNormal">400</FontWeight>
@@ -132,16 +132,16 @@
     <!-- ============================================================
          SPACING AND SIZING
          ============================================================ -->
-    <x:Double x:Key="NitroSpacingXS">4</x:Double>
-    <x:Double x:Key="NitroSpacingS">8</x:Double>
-    <x:Double x:Key="NitroSpacingM">12</x:Double>
-    <x:Double x:Key="NitroSpacingL">16</x:Double>
-    <x:Double x:Key="NitroSpacingXL">24</x:Double>
-    <x:Double x:Key="NitroSpacingXXL">32</x:Double>
+    <sys:Double x:Key="NitroSpacingXS">4</sys:Double>
+    <sys:Double x:Key="NitroSpacingS">8</sys:Double>
+    <sys:Double x:Key="NitroSpacingM">12</sys:Double>
+    <sys:Double x:Key="NitroSpacingL">16</sys:Double>
+    <sys:Double x:Key="NitroSpacingXL">24</sys:Double>
+    <sys:Double x:Key="NitroSpacingXXL">32</sys:Double>
 
-    <x:Double x:Key="NitroControlHeight">32</x:Double>
-    <x:Double x:Key="NitroControlHeightSmall">24</x:Double>
-    <x:Double x:Key="NitroControlHeightLarge">40</x:Double>
+    <sys:Double x:Key="NitroControlHeight">32</sys:Double>
+    <sys:Double x:Key="NitroControlHeightSmall">24</sys:Double>
+    <sys:Double x:Key="NitroControlHeightLarge">40</sys:Double>
 
     <CornerRadius x:Key="NitroCornerRadiusNone">0</CornerRadius>
     <CornerRadius x:Key="NitroCornerRadiusSmall">2</CornerRadius>
@@ -210,7 +210,7 @@
         <Setter Property="FontWeight" Value="{StaticResource NitroFontWeightMedium}" />
     </Style>
 
-    <Style x:Key="NitroButtonSmall" TargetType="Button" BasedOn="{StaticResource NitroButtonSecondary}">
+    <Style x:Key="NitroButtonSmall" TargetType="Button">
         <Setter Property="Height" Value="{StaticResource NitroControlHeightSmall}" />
         <Setter Property="MinWidth" Value="60" />
         <Setter Property="Padding" Value="10,0" />

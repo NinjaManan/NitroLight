@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "4HWr+R0SjZo=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\NinjaManan\\Documents\\programming\\NitroLight\\src\\NitroLight.Console\\NitroLight.Console.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\NinjaManan\\.nuget\\packages\\microsoft.windows.sdk.net.ref\\10.0.19041.56\\microsoft.windows.sdk.net.ref.10.0.19041.56.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\NinjaManan\Documents\programming\NitroLight\src\NitroLight.CLI\NitroLightCLI.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\NinjaManan\Documents\programming\NitroLight\src\NitroLight.CLI\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{946585C4-3152-3FA7-84E9-6FB86E0D5AE7}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
