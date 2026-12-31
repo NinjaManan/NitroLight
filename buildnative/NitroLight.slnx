@@ -11,6 +11,7 @@
 		<BuildDependency Project="src/NitroLight.Core/NitroLight.Core.vcxproj"/>
 		<BuildDependency Project="src/NitroLight.Keyboard/NitroLight.Keyboard.vcxproj"/>
 		<BuildDependency Project="src/NitroLight.CLI/NitroLightCLI.vcxproj"/>
+		<BuildDependency Project="src/NitroLight.Exe/NitroLightExe.vcxproj"/>
 		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
 	</Project>
 	<Project Path="INSTALL.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="b2ecd9c4-63fa-3c78-b000-5cea16108919">
@@ -35,6 +36,13 @@
 		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
 	</Project>
 	<Project Path="src/NitroLight.CLI/NitroLightCLI.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="f85aade4-8bad-3c5e-b2c6-7166bc75fbd0">
+		<BuildDependency Project="src/NitroLight.Capture/NitroLight.Capture.vcxproj"/>
+		<BuildDependency Project="src/NitroLight.Color/NitroLight.Color.vcxproj"/>
+		<BuildDependency Project="src/NitroLight.Core/NitroLight.Core.vcxproj"/>
+		<BuildDependency Project="src/NitroLight.Keyboard/NitroLight.Keyboard.vcxproj"/>
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="src/NitroLight.Exe/NitroLightExe.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="9711a60d-cfff-30c0-8d24-4e17f3a61741">
 		<BuildDependency Project="src/NitroLight.Capture/NitroLight.Capture.vcxproj"/>
 		<BuildDependency Project="src/NitroLight.Color/NitroLight.Color.vcxproj"/>
 		<BuildDependency Project="src/NitroLight.Core/NitroLight.Core.vcxproj"/>

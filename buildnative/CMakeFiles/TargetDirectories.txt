@@ -22,3 +22,7 @@ C:/Users/NinjaManan/Documents/programming/NitroLight/buildnative/src/NitroLight.
 C:/Users/NinjaManan/Documents/programming/NitroLight/buildnative/src/NitroLight.CLI/CMakeFiles/PACKAGE.dir
 C:/Users/NinjaManan/Documents/programming/NitroLight/buildnative/src/NitroLight.CLI/CMakeFiles/INSTALL.dir
 C:/Users/NinjaManan/Documents/programming/NitroLight/buildnative/src/NitroLight.CLI/CMakeFiles/ALL_BUILD.dir
+C:/Users/NinjaManan/Documents/programming/NitroLight/buildnative/src/NitroLight.Exe/CMakeFiles/NitroLightExe.dir
+C:/Users/NinjaManan/Documents/programming/NitroLight/buildnative/src/NitroLight.Exe/CMakeFiles/PACKAGE.dir
+C:/Users/NinjaManan/Documents/programming/NitroLight/buildnative/src/NitroLight.Exe/CMakeFiles/INSTALL.dir
+C:/Users/NinjaManan/Documents/programming/NitroLight/buildnative/src/NitroLight.Exe/CMakeFiles/ALL_BUILD.dir

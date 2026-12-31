@@ -1,0 +1,13 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/NinjaManan/Documents/programming/NitroLight/buildnative/cmake_install.cmake",
+		"C:/Users/NinjaManan/Documents/programming/NitroLight/buildnative/src/NitroLight.Core/cmake_install.cmake",
+		"C:/Users/NinjaManan/Documents/programming/NitroLight/buildnative/src/NitroLight.Capture/cmake_install.cmake",
+		"C:/Users/NinjaManan/Documents/programming/NitroLight/buildnative/src/NitroLight.Color/cmake_install.cmake",
+		"C:/Users/NinjaManan/Documents/programming/NitroLight/buildnative/src/NitroLight.Keyboard/cmake_install.cmake",
+		"C:/Users/NinjaManan/Documents/programming/NitroLight/buildnative/src/NitroLight.CLI/cmake_install.cmake",
+		"C:/Users/NinjaManan/Documents/programming/NitroLight/buildnative/src/NitroLight.Exe/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

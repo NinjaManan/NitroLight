@@ -261,6 +261,15 @@ NitroLightCLI_IS_TOP_LEVEL:STATIC=OFF
 NitroLightCLI_SOURCE_DIR:STATIC=C:/Users/NinjaManan/Documents/programming/NitroLight/src/NitroLight.CLI
 
 //Value Computed by CMake
+NitroLightExe_BINARY_DIR:STATIC=C:/Users/NinjaManan/Documents/programming/NitroLight/buildnative/src/NitroLight.Exe
+
+//Value Computed by CMake
+NitroLightExe_IS_TOP_LEVEL:STATIC=OFF
+
+//Value Computed by CMake
+NitroLightExe_SOURCE_DIR:STATIC=C:/Users/NinjaManan/Documents/programming/NitroLight/src/NitroLight.Exe
+
+//Value Computed by CMake
 NitroLight_BINARY_DIR:STATIC=C:/Users/NinjaManan/Documents/programming/NitroLight/buildnative
 
 //Value Computed by CMake
@@ -373,7 +382,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_MT
 CMAKE_MT-ADVANCED:INTERNAL=1
 //number of local generators
-CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=6
+CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=7
 //Platform information initialized
 CMAKE_PLATFORM_INFO_INITIALIZED:INTERNAL=1
 //noop for ranlib

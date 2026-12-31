@@ -54,7 +54,7 @@ else()
     message(WARNING "Windows SDK libs not found")
 endif()
 
-# Find required Windows libraries
+# Find required Windows libraries (only SDK-specific ones)
 find_library(D3D11_LIB d3d11
     PATHS ${WINDOWS_SDK_LIB_DIR}
     NO_DEFAULT_PATH
@@ -68,17 +68,8 @@ find_library(D3DCOMPILER_LIB d3dcompiler
     NO_DEFAULT_PATH
 )
 
-# System libraries
-find_library(KERNEL32_LIB kernel32)
-find_library(USER32_LIB user32)
-find_library(GDI32_LIB gdi32)
-find_library(OLE32_LIB ole32)
-find_library(OLEAUT32_LIB oleaut32)
-find_library(UUID_LIB uuid)
-find_library(ADVAPI32_LIB advapi32)
-find_library(SHELL32_LIB shell32)
-find_library(WINSPOOL_LIB winspool)
-find_library(COMDLG32_LIB comdlg32)
+# System libraries - use target_link_libraries with library names directly
+# CMake will find them in system paths
 
 # Add subdirectories for libraries
 add_subdirectory(src/NitroLight.Core)
@@ -88,6 +79,9 @@ add_subdirectory(src/NitroLight.Keyboard)
 
 # Add CLI executable
 add_subdirectory(src/NitroLight.CLI)
+
+# Add Exe executable
+add_subdirectory(src/NitroLight.Exe)
 
 # Enable testing (disabled for now - requires GTest)
 # enable_testing()
