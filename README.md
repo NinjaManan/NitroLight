@@ -16,10 +16,11 @@ src/
 ├── NitroLight.Capture/      DXGI Desktop Duplication + WGC
 ├── NitroLight.Color/        K-means, histograms, HSV/Lab analysis
 ├── NitroLight.Keyboard/     Hardware abstraction (EC + simulation)
+├── NitroLight.CLI/          Console demo linking native libs
+├── NitroLight.Console/      C# test harness
 ├── NitroLight.CppCLI/       C++/CLI wrapper for C# interop
 ├── NitroLight.UI/           Views, viewmodels, NitroSense theme
-├── NitroLight.App/          Main entry point
-└── NitroLight.Console/      Test harness
+└── NitroLight.App/          Main entry point (WinUI 3 / WPF)
 ```
 
 ## Build
@@ -39,7 +40,7 @@ cmake --build build\native --config Debug
 ```
 Output: `build\native\lib\Debug\NitroLight.*.lib`
 
-### C# app
+### C# application
 ```powershell
 dotnet build src/NitroLight.App/NitroLight.App.csproj
 ```
