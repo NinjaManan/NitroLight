@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/logo.png" alt="NitroLight Logo" width="120" height="120">
+  <img src="assets/logo.svg" alt="NitroLight Logo" width="120" height="120">
   
   <h1>NitroLight</h1>
   <p><strong>Real-time screen-to-keyboard RGB synchronization for Acer Nitro laptops</strong></p>
