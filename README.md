@@ -19,12 +19,12 @@
 
 ---
 
-## ✨ Features
+##  Features
 
 <table>
 <tr>
 <td width="50%">
-<h3>🎮 Screen Capture</h3>
+<h3> Screen Capture</h3>
 <ul>
 <li>Windows Graphics Capture (WGC) API</li>
 <li>DXGI Desktop Duplication fallback</li>
@@ -34,7 +34,7 @@
 </ul>
 </td>
 <td width="50%">
-<h3>🎨 Color Intelligence</h3>
+<h3> Color Intelligence</h3>
 <ul>
 <li>K-means clustering (configurable clusters)</li>
 <li>Histogram analysis (HSV + luminance)</li>
@@ -46,7 +46,7 @@
 </tr>
 <tr>
 <td>
-<h3>⌨️ Keyboard Control</h3>
+<h3> Keyboard Control</h3>
 <ul>
 <li>4-zone RGB (most Nitro models)</li>
 <li>Per-key RGB (advanced models)</li>
@@ -56,7 +56,7 @@
 </ul>
 </td>
 <td>
-<h3>⚙️ Developer Experience</h3>
+<h3> Developer Experience</h3>
 <ul>
 <li>Static C++ libraries + C++/CLI wrapper</li>
 <li>P/Invoke signatures for C#</li>
@@ -70,7 +70,7 @@
 
 ---
 
-## 🏗 Architecture
+##  Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -92,7 +92,7 @@
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Prerequisites
 - **Visual Studio 2022** (C++ Desktop workload)
@@ -126,7 +126,7 @@ dotnet run --project src/NitroLight.Console
 
 ---
 
-## 🎨 Color Extraction Algorithms
+##  Color Extraction Algorithms
 
 | Algorithm | Best For | Complexity |
 |-----------|----------|------------|
@@ -139,7 +139,7 @@ dotnet run --project src/NitroLight.Console
 
 ---
 
-## 🎮 Hardware Support
+##  Hardware Support
 
 | Device | Zones | Per-Key | Backend |
 |--------|-------|---------|---------|
@@ -152,7 +152,7 @@ dotnet run --project src/NitroLight.Console
 
 ---
 
-## 📦 Project Structure
+##  Project Structure
 
 ```
 NitroLight/
@@ -180,7 +180,7 @@ NitroLight/
 
 ---
 
-## ⚙️ Configuration
+##  Configuration
 
 ```json
 {
@@ -210,7 +210,7 @@ NitroLight/
 
 ---
 
-## 🧪 Testing
+##  Testing
 
 ```powershell
 # Run validation test (native executable)
@@ -222,7 +222,7 @@ dotnet run --project src/NitroLight.Console
 
 ---
 
-## 📋 Requirements
+##  Requirements
 
 | Component | Minimum Version |
 |-----------|-----------------|
@@ -235,7 +235,7 @@ dotnet run --project src/NitroLight.Console
 
 ---
 
-## 🗺 Roadmap
+##  Roadmap
 
 - [ ] Per-key RGB support (advanced models)
 - [ ] Linux support (OpenRGB backend)
@@ -246,7 +246,7 @@ dotnet run --project src/NitroLight.Console
 
 ---
 
-## 🤝 Contributing
+##  Contributing
 
 1. Fork the repo
 2. Create feature branch (`git checkout -b feature/amazing-feature`)
@@ -256,13 +256,13 @@ dotnet run --project src/NitroLight.Console
 
 ---
 
-## 📄 License
+##  License
 
 MIT License — see [LICENSE](LICENSE) for details.
 
 ---
 
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 - [Windows Graphics Capture API](https://docs.microsoft.com/windows/win32/wgc/)
 - [DXGI Desktop Duplication](https://docs.microsoft.com/windows/win32/dxgi/desktop-dup-api)
@@ -272,7 +272,6 @@ MIT License — see [LICENSE](LICENSE) for details.
 ---
 
 <div align="center">
-  <sub>Built with ❤️ for the Acer Nitro community</sub>
   <br>
   <a href="https://github.com/NinjaManan/NitroLight/issues">Report Bug</a> •
   <a href="https://github.com/NinjaManan/NitroLight/discussions">Discussions</a> •
