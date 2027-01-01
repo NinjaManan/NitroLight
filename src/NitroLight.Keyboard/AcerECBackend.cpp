@@ -200,25 +200,25 @@ public:
         HRESULT hr = S_OK;
         switch (command.type) {
             case RGBCommandType::SetZoneColor:
-                hr = ECSetZoneColor(command.zoneIndex, command.color, command.transitionMs);
+                hr = ECSetZoneColor(command.zoneIndex, command.color, command.transitionMs, callback);
                 break;
             case RGBCommandType::SetAllZones:
-                hr = ECSetAllZones(command.color, command.transitionMs);
+                hr = ECSetAllZones(command.color, command.transitionMs, callback);
                 break;
             case RGBCommandType::SetPerKey:
-                hr = ECSetPerKeyColors(command.perKeyColors);
+                hr = ECSetPerKeyColors(command.perKeyColors, callback);
                 break;
             case RGBCommandType::SetBrightness:
-                hr = ECSetBrightness(command.brightness);
+                hr = ECSetBrightness(command.brightness, callback);
                 break;
             case RGBCommandType::SetMode:
-                hr = ECSetMode(command.mode);
+                hr = ECSetMode(command.mode, callback);
                 break;
             case RGBCommandType::SaveToDevice:
-                hr = ECSaveToDevice();
+                hr = ECSaveToDevice(callback);
                 break;
             case RGBCommandType::GetStatus:
-                hr = ECGetStatus();
+                hr = ECGetStatus(callback);
                 break;
             default:
                 hr = E_NOTIMPL;
@@ -758,10 +758,10 @@ private:
     }
 
     // EC Command implementations (require kernel driver)
-    HRESULT ECSetZoneColor(uint32_t zoneIndex, const Core::ColorRGB& color, uint32_t transitionMs) {
+    HRESULT ECSetZoneColor(uint32_t zoneIndex, const Core::ColorRGB& color, uint32_t transitionMs, CommandCallback callback) {
         if (!ecAccessAvailable_) {
             // Try WMI
-            return WMISetZoneColor(zoneIndex, color, transitionMs);
+            return WMISetZoneColor(zoneIndex, color, transitionMs, callback);
         }
 
         // EC register write sequence
@@ -769,44 +769,44 @@ private:
         return E_NOTIMPL;
     }
 
-    HRESULT ECSetAllZones(const Core::ColorRGB& color, uint32_t transitionMs) {
+    HRESULT ECSetAllZones(const Core::ColorRGB& color, uint32_t transitionMs, CommandCallback callback) {
         if (!ecAccessAvailable_) {
-            return WMISetAllZones(color, transitionMs);
+            return WMISetAllZones(color, transitionMs, callback);
         }
         return E_NOTIMPL;
     }
 
-    HRESULT ECSetPerKeyColors(const std::vector<Core::ColorRGB>& colors) {
+    HRESULT ECSetPerKeyColors(const std::vector<Core::ColorRGB>& colors, CommandCallback callback) {
         if (!ecAccessAvailable_) {
-            return HIDSetPerKeyColors(colors);
+            return HIDSetPerKeyColors(colors, callback);
         }
         return E_NOTIMPL;
     }
 
-    HRESULT ECSetBrightness(uint8_t brightness) {
+    HRESULT ECSetBrightness(uint8_t brightness, CommandCallback callback) {
         if (!ecAccessAvailable_) {
-            return WMISetBrightness(brightness);
+            return WMISetBrightness(brightness, callback);
         }
         return E_NOTIMPL;
     }
 
-    HRESULT ECSetMode(uint8_t mode) {
+    HRESULT ECSetMode(uint8_t mode, CommandCallback callback) {
         if (!ecAccessAvailable_) {
-            return WMISetMode(mode);
+            return WMISetMode(mode, callback);
         }
         return E_NOTIMPL;
     }
 
-    HRESULT ECSaveToDevice() {
+    HRESULT ECSaveToDevice(CommandCallback callback) {
         return S_OK; // No-op for now
     }
 
-    HRESULT ECGetStatus() {
+    HRESULT ECGetStatus(CommandCallback callback) {
         return S_OK;
     }
 
     // WMI implementations
-    HRESULT WMISetZoneColor(uint32_t zoneIndex, const Core::ColorRGB& color, uint32_t transitionMs) {
+    HRESULT WMISetZoneColor(uint32_t zoneIndex, const Core::ColorRGB& color, uint32_t transitionMs, CommandCallback callback) {
         if (!wmiInitialized_ || !wmiServices_) return E_FAIL;
 
         // WMI method call would go here
@@ -814,23 +814,23 @@ private:
         return E_NOTIMPL;
     }
 
-    HRESULT WMISetAllZones(const Core::ColorRGB& color, uint32_t transitionMs) {
+    HRESULT WMISetAllZones(const Core::ColorRGB& color, uint32_t transitionMs, CommandCallback callback) {
         if (!wmiInitialized_ || !wmiServices_) return E_FAIL;
         return E_NOTIMPL;
     }
 
-    HRESULT WMISetBrightness(uint8_t brightness) {
+    HRESULT WMISetBrightness(uint8_t brightness, CommandCallback callback) {
         if (!wmiInitialized_ || !wmiServices_) return E_FAIL;
         return E_NOTIMPL;
     }
 
-    HRESULT WMISetMode(uint8_t mode) {
+    HRESULT WMISetMode(uint8_t mode, CommandCallback callback) {
         if (!wmiInitialized_ || !wmiServices_) return E_FAIL;
         return E_NOTIMPL;
     }
 
     // HID implementations
-    HRESULT HIDSetPerKeyColors(const std::vector<Core::ColorRGB>& colors) {
+    HRESULT HIDSetPerKeyColors(const std::vector<Core::ColorRGB>& colors, CommandCallback callback) {
         if (hidHandle_ == INVALID_HANDLE_VALUE) return E_FAIL;
 
         // Build HID report for per-key RGB
