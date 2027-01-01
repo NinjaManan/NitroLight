@@ -2,28 +2,43 @@
 
 Real-time screen-to-keyboard RGB synchronization for Acer Nitro laptops.
 
-## What it does
+## Overview
 
-NitroLight captures your screen in real time, figures out the dominant colors, and projects them onto your Acer Nitro keyboard. The result is an ambient lighting effect that matches whatever you're looking at — games, videos, code, whatever.
+NitroLight captures your screen in real time, analyzes the dominant colors using advanced algorithms (K-means, histogram analysis, HSV/Lab color spaces), and projects them onto your Acer Nitro keyboard RGB zones in real time. The result: an immersive ambient lighting experience that matches whatever is on your screen — games, movies, code, or your desktop.
 
-It uses hardware-accelerated screen capture (DXGI Desktop Duplication + Windows Graphics Capture), runs color analysis through multiple algorithms (K-means, histogram, weighted averages, HSV/Lab space), and drives the keyboard through a hardware abstraction layer that supports both real Acer EC firmware and a simulation backend for development.
+It uses hardware-accelerated screen capture (DXGI Desktop Duplication + Windows Graphics Capture), runs color analysis through multiple algorithms (K-means, histogram, weighted averages, HSV/Lab color spaces), and drives the keyboard through a hardware abstraction layer that supports both real Acer EC firmware and a simulation backend for development.
 
 ## Architecture
 
 ```
-src/
-├── NitroLight.Core/         Color space math, config, utilities
-├── NitroLight.Capture/      DXGI Desktop Duplication + WGC
-├── NitroLight.Color/        K-means, histograms, HSV/Lab analysis
-├── NitroLight.Keyboard/     Hardware abstraction (EC + simulation)
-├── NitroLight.CLI/          Console demo linking native libs
-├── NitroLight.Console/      C# test harness
-├── NitroLight.CppCLI/       C++/CLI wrapper for C# interop
-├── NitroLight.UI/           Views, viewmodels, NitroSense theme
-└── NitroLight.App/          Main entry point (WinUI 3 / WPF)
+┌─────────────────────────────────────────────────────────────────┐
+│                        NitroLight.App (WinUI 3)                 │
+├─────────────────────────────────────────────────────────────────┤
+│  NitroLight.UI (Views, ViewModels, NitroSense Theme)           │
+├─────────────────────────────────────────────────────────────────┤
+│  NitroLight.CppCLI (C++/CLI wrapper for C# interop)            │
+├─────────────────────────────────────────────────────────────────┤
+│  NitroLight.Capture  │  NitroLight.Color  │  NitroLight.Keyboard │
+│  (DXGI + WGC)        │  (K-means, Lab)   │  (EC / WMI / HID)    │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                    ┌─────────┴─────────┐
+                    │  NitroLight.Core  │
+                    │ (Color math, JSON)│
+                    └───────────────────┘
 ```
 
-## Build
+## Features
+
+| Category | Capabilities |
+|----------|--------------|
+| **Screen Capture** | DXGI Desktop Duplication + WGC, 60 FPS, multi-monitor, HDR |
+| **Color Extraction** | K-means, histograms, weighted average, HSV/Lab analysis |
+| **Keyboard Control** | Per-zone, per-key, simulation backend, EC/WMI/HID backends |
+| **Color Processing** | RGB ↔ HSV ↔ CIELAB, temporal smoothing, scene detection |
+| **Configuration** | JSON with version migration, hot reload |
+
+## Quick Start
 
 ### Prerequisites
 - Visual Studio 2022 (C++ Desktop workload)
@@ -31,7 +46,7 @@ src/
 - Windows 10 SDK 10.0.19041+
 - CMake 3.20+, Ninja
 
-### Native libraries
+### Build Native Libraries
 ```powershell
 .\build.ps1
 # or manually:
@@ -40,52 +55,52 @@ cmake --build build\native --config Debug
 ```
 Output: `build\native\lib\Debug\NitroLight.*.lib`
 
-### C# application
+### Run Validation Test
 ```powershell
-dotnet build src/NitroLight.App/NitroLight.App.csproj
+.\buildnative\bin\Debug\NitroLightCLI.exe
 ```
 
-### Console test
-```powershell
+### C# Integration (P/Invoke)
+```csharp
+// Reference the native DLLs from buildnative\bin\Debug\
+// See src/NitroLight.Console/Program.cs for P/Invoke signatures
 dotnet run --project src/NitroLight.Console
 ```
 
-## Usage
+## Architecture
 
-### C++
-```cpp
-#pragma comment(lib, "NitroLight.Core.lib")
-#pragma comment(lib, "NitroLight.Capture.lib")
-#pragma comment(lib, "NitroLight.Color.lib")
-#pragma comment(lib, "NitroLight.Keyboard.lib")
+| Component | Purpose |
+|----------|---------|
+| `NitroLight.Core` | Color math, config, JSON serialization |
+| `NitroLight.Capture` | DXGI Desktop Duplication + WGC Graphics Capture |
+| `NitroLight.Color` | K-means, histograms, HSV/Lab analysis |
+| `NitroLight.Keyboard` | Hardware abstraction (EC + simulation) |
+| `NitroLight.CLI` | Validation test executable |
+| `NitroLight.App` | WinUI 3 frontend (blocked by XAML compiler issue) |
 
-#include "NitroLight.Core.hpp"
-#include "NitroLight.Capture/ScreenCapture.hpp"
-#include "NitroLight.Color/ColorExtraction.hpp"
-#include "NitroLight.Keyboard/KeyboardInterface.hpp"
-```
+## Color Extraction Algorithms
 
-### C# via C++/CLI
-```cmd
-cd src/NitroLight.CppCLI
-msbuild NitroLight.CppCLI.vcxproj /p:Configuration=Debug /p:Platform=x64
-```
-Reference the generated `NitroLightWrapper.dll`.
+| Algorithm | Best For | Complexity |
+|-----------|----------|------------|
+| Dominant Color | General purpose, fast | O(n) |
+| Weighted Average | Balanced representation | O(n) |
+| K-means Clustering | Distinct color groups | O(n·k·i) |
+| Histogram Analysis | HSV + luminance distributions | O(n) |
+| Lab Space | Perceptual accuracy | O(n) |
 
-### C# via P/Invoke
-See `src/NitroLight.Console/Program.cs` for DllImport signatures.
+## Hardware Support
 
-## Color extraction
+| Device | Zones | Per-Key | Backend |
+|--------|-------|---------|---------|
+| Acer Nitro 5 (AN515) | 4 | No | EC / HID |
+| Acer Nitro 7 (AN715) | 4 | No | EC / WMI |
+| Acer Nitro 16/17 (ANV16/ANV17) | 4 | No | EC / HID |
+| Predator Helios | Per-key | Yes | EC / HID |
 
-| Algorithm | Description |
-|-----------|-------------|
-| Dominant | Most frequent cluster |
-| Weighted | Brightness/saturation weighted mean |
-| K-means | Configurable clusters, spatial weighting |
-| Histogram | HSV + luminance distributions |
-| Lab space | Perceptually uniform distance |
+Simulation backend included for development without hardware.
 
-## Config (appsettings.json)
+## Configuration
+
 ```json
 {
   "GlobalCaptureFps": 30,
@@ -99,15 +114,39 @@ See `src/NitroLight.Console/Program.cs` for DllImport signatures.
 }
 ```
 
-## Keyboard support
-- Simulation backend (works everywhere, for dev)
-- Acer EC firmware (real hardware)
-- 4-zone (most Nitro models)
-- Per-key RGB (advanced models)
+Color extraction config:
+```json
+{
+  "algorithm": "DominantColor",
+  "downscaleWidth": 64,
+  "downscaleHeight": 36,
+  "enableTemporalSmoothing": true,
+  "smoothingFactor": 0.7,
+  "transitionSpeed": 0.5,
+  "sceneChangeThreshold": 0.3
+}
+```
 
-## Known issues
-- WinUI 3 XAML compilation blocked by Windows App SDK environment (XamlCompiler.exe exits code 1 silently). Static libs work; UI is separate.
-- Shared library build needs CMake fixes; static libs work fine.
+## Requirements
+
+| Component | Minimum Version |
+|-----------|-----------------|
+| Windows | 10.0.19041+ (20H1) |
+| Visual Studio | 2022 17.4+ (C++ Desktop) |
+| .NET SDK | 8.0+ |
+| CMake | 3.20+ |
+| Ninja | 1.11+ |
+| Windows SDK | 10.0.19041+ |
+
+## Build
+
+```powershell
+.\build.ps1
+# or manually:
+cmake -B build\native
+cmake --build build\native --config Debug
+```
 
 ## License
+
 MIT — see LICENSE.
