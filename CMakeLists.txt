@@ -6,6 +6,9 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# Build shared libraries (DLLs)
+set(BUILD_SHARED_LIBS ON)
+
 # Platform settings
 if(WIN32)
     set(CMAKE_SYSTEM_NAME Windows)
@@ -54,7 +57,7 @@ else()
     message(WARNING "Windows SDK libs not found")
 endif()
 
-# Find required Windows libraries (only SDK-specific ones)
+# Find required Windows libraries
 find_library(D3D11_LIB d3d11
     PATHS ${WINDOWS_SDK_LIB_DIR}
     NO_DEFAULT_PATH
@@ -68,8 +71,17 @@ find_library(D3DCOMPILER_LIB d3dcompiler
     NO_DEFAULT_PATH
 )
 
-# System libraries - use target_link_libraries with library names directly
-# CMake will find them in system paths
+# System libraries
+find_library(KERNEL32_LIB kernel32)
+find_library(USER32_LIB user32)
+find_library(GDI32_LIB gdi32)
+find_library(OLE32_LIB ole32)
+find_library(OLEAUT32_LIB oleaut32)
+find_library(UUID_LIB uuid)
+find_library(ADVAPI32_LIB advapi32)
+find_library(SHELL32_LIB shell32)
+find_library(WINSPOOL_LIB winspool)
+find_library(COMDLG32_LIB comdlg32)
 
 # Add subdirectories for libraries
 add_subdirectory(src/NitroLight.Core)
@@ -80,7 +92,7 @@ add_subdirectory(src/NitroLight.Keyboard)
 # Add CLI executable
 add_subdirectory(src/NitroLight.CLI)
 
-# Add Exe executable
+# Add Exe executable (validation test)
 add_subdirectory(src/NitroLight.Exe)
 
 # Enable testing (disabled for now - requires GTest)
@@ -94,7 +106,7 @@ install(TARGETS NitroLight.Core NitroLight.Capture NitroLight.Color NitroLight.K
     RUNTIME DESTINATION bin
 )
 
-install(DIRECTORY ${CMAKE_SOURCE_DIR}/include/
+install(DIRECTORY ${CMAKE_SOURCE_DIR}/src/
     DESTINATION include
     FILES_MATCHING PATTERN "*.h" PATTERN "*.hpp"
 )

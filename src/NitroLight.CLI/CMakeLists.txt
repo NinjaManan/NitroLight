@@ -3,6 +3,14 @@ project(NitroLightCLI LANGUAGES CXX)
 
 add_executable(NitroLightCLI NitroLightCLI.cpp)
 
+target_include_directories(NitroLightCLI
+    PRIVATE
+        ${CMAKE_SOURCE_DIR}/src/NitroLight.Core
+        ${CMAKE_SOURCE_DIR}/src/NitroLight.Capture
+        ${CMAKE_SOURCE_DIR}/src/NitroLight.Color
+        ${CMAKE_SOURCE_DIR}/src/NitroLight.Keyboard
+)
+
 target_link_libraries(NitroLightCLI
     PRIVATE
         NitroLight.Core
@@ -22,4 +30,6 @@ target_link_libraries(NitroLightCLI
         winspool
         comdlg32
         uuid
+        windowsapp
+        runtimeobject
 )
